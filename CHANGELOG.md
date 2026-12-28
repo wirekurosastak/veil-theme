@@ -1,5 +1,8 @@
 # Changes
 
+## Dock Hover Effect 1.9
+- Smooth animations on every monitor, for example when you go from one tray popup to another. Qt times them by the first monitor, so a slow one in that place made them choppy on the fast one too. Works from the next login, on by default.
+
 ## Dock Hover Effect 1.8
 - Konsole follows the theme: it leaves the Veil profile when you switch to another theme, and takes it again when you come back. A default profile of your own is never touched.
 - Everything in the settings is on from the start: also the start menu in the middle, and the mouse wheel on title bars. The Veil colors are only added while a Veil color scheme is in use.

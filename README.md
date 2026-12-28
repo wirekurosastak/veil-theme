@@ -17,7 +17,6 @@ A global theme cannot set these, so they are up to you:
 - Konsole, if you already had a default profile: Settings > Manage Profiles > Veil > Set as Default.
 - See-through menus: Application Style > Breeze > Configure > Transparency.
 - A hard horizontal line while the start menu opens: Plasma cuts the sliding menu off at the panel, and a short panel does not hide that. Turn off Desktop Effects > Sliding popups, then popups fade in.
-- Choppy animations on a fast monitor next to a slow one: Qt times them by the first screen. Put `export QSG_USE_SIMPLE_ANIMATION_DRIVER=1` into `~/.config/plasma-workspace/env/smooth.sh` and log in again. Then every monitor uses its own refresh rate.
 
 ## Build
 

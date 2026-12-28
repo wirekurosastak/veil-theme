@@ -15,6 +15,7 @@ KCM.SimpleKCM {
     property alias cfg_middleMenu: menuCheckBox.checked
     property alias cfg_appColors: colorsCheckBox.checked
     property alias cfg_wheelOpacity: wheelCheckBox.checked
+    property alias cfg_smoothAnimations: smoothCheckBox.checked
 
     Kirigami.FormLayout {
         RowLayout {
@@ -62,6 +63,12 @@ KCM.SimpleKCM {
             id: wheelCheckBox
             Kirigami.FormData.label: i18nc("@label", "Transparency:")
             text: i18nc("@option:check", "Scroll on a title bar to change it, for any window")
+        }
+
+        QtControls.CheckBox {
+            id: smoothCheckBox
+            Kirigami.FormData.label: i18nc("@label", "Animations:")
+            text: i18nc("@option:check", "Use the refresh rate of each monitor (from the next login)")
         }
     }
 }

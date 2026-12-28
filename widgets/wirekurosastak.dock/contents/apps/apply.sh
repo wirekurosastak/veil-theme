@@ -7,6 +7,8 @@
 #   wheel-first the same as wheel-on, unless the wheel already does something else
 #   wheel-on    the mouse wheel on a title bar changes the transparency of the window
 #   wheel-off   takes that back
+#   smooth-on   from the next login, animations use the refresh rate of the monitor they are on. Qt uses the one of the first monitor
+#   smooth-off  takes that back
 cd "$(dirname "$0")" || exit 1
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 
@@ -58,11 +60,24 @@ wheel() {
     dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure
 }
 
+smooth_folder=${XDG_CONFIG_HOME:-$HOME/.config}/plasma-workspace/env
+smooth_file=$smooth_folder/veil-smooth-animations.sh
+
+smooth() {
+    grep -qs QSG_USE_SIMPLE_ANIMATION_DRIVER "$smooth_folder"/*.sh && return      # you have it already
+    mkdir -p "$smooth_folder" && cat > "$smooth_file" <<'END'
+# Written by the Dock Hover Effect widget, see its settings. Every monitor times animations by its own refresh rate, not by the first one's.
+export QSG_USE_SIMPLE_ANIMATION_DRIVER=1
+END
+}
+
 case $1 in
     colors) colors; follow ;;
     follow) colors; follow changed ;;
     wheel-first) [ -z "$(wheel_action)" ] && wheel 'Change Opacity' ;;
     wheel-on) wheel 'Change Opacity' ;;
     wheel-off) [ "$(wheel_action)" = 'Change Opacity' ] && wheel --delete '' ;;
+    smooth-on) smooth ;;
+    smooth-off) rm -f "$smooth_file" ;;
 esac
 exit 0

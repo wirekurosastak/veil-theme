@@ -129,7 +129,9 @@ PlasmoidItem {
     readonly property bool appColors: Plasmoid.configuration.appColors
     readonly property bool wheelOpacity: Plasmoid.configuration.wheelOpacity
     onAppColorsChanged: if (appColors) apps.item?.run("colors")
+    readonly property bool smoothAnimations: Plasmoid.configuration.smoothAnimations
     onWheelOpacityChanged: apps.item?.run(wheelOpacity ? "wheel-on" : "wheel-off")
+    onSmoothAnimationsChanged: apps.item?.run(smoothAnimations ? "smooth-on" : "smooth-off")
     // A new color scheme means a new theme. It arrives in steps, so wait for the last one.
     // (Kirigami's colors stay black in an invisible widget.)
     SystemPalette {
@@ -143,6 +145,9 @@ PlasmoidItem {
         onTriggered: {
             if (root.appColors && known !== String(colors.window)) {
                 apps.item?.run(known === "" ? "colors" : "follow");
+            }
+            if (root.smoothAnimations && known === "") {
+                apps.item?.run("smooth-on");
             }
             if (root.wheelOpacity && !Plasmoid.configuration.wheelSet) {
                 apps.item?.run("wheel-first");
