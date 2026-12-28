@@ -2,7 +2,9 @@
 # SPDX-FileCopyrightText: 2026 wirekurosastak
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-#   colors      gives Konsole, KWrite and Kate the colors of Veil. Files that are already there are kept.
+#   colors      gives Konsole, KWrite and Kate the colors of Veil, if its color scheme is in use. Files that are already there are kept
+#   follow      the theme has changed: Konsole takes the profile that belongs to it. A profile of your own is left alone
+#   wheel-first the same as wheel-on, unless the wheel already does something else
 #   wheel-on    the mouse wheel on a title bar changes the transparency of the window
 #   wheel-off   takes that back
 cd "$(dirname "$0")" || exit 1
@@ -13,15 +15,42 @@ add() {
     mkdir -p "$data/$2" && cp "$1" "$data/$2/"
 }
 
+konsole_default() {
+    kreadconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile
+}
+
+# Each Veil color scheme has a Konsole profile with the same name. Without one, Konsole goes back to its own default.
+follow() {
+    wanted=$(kreadconfig6 --file kdeglobals --group General --key ColorScheme).profile
+    case $wanted in Veil*) [ -e "$data/konsole/$wanted" ] || return ;; *) wanted= ;; esac
+    case $(konsole_default) in
+        "$wanted") return ;;
+        Veil*.profile) ;;
+        '') [ "$1" = changed ] || return ;;
+        *) return ;;
+    esac
+    if [ -n "$wanted" ]; then
+        kwriteconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile "$wanted"
+    elif [ "$1" = changed ]; then
+        kwriteconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile --delete ''
+    fi
+}
+
 colors() {
+    case $(kreadconfig6 --file kdeglobals --group General --key ColorScheme) in Veil*) ;; *) return ;; esac
+
     # KWrite and Kate pick this one by themselves, because its background is the same as in the color scheme
     add veil.theme org.kde.syntax-highlighting/themes
 
     # Konsole needs a profile. Make it the default only once, and only if no other was chosen.
     add Veil.colorscheme konsole
-    if add Veil.profile konsole && [ -z "$(kreadconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile)" ]; then
+    if add Veil.profile konsole && [ -z "$(konsole_default)" ]; then
         kwriteconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile Veil.profile
     fi
+}
+
+wheel_action() {
+    kreadconfig6 --file kwinrc --group MouseBindings --key CommandTitlebarWheel
 }
 
 wheel() {
@@ -30,8 +59,10 @@ wheel() {
 }
 
 case $1 in
-    colors) colors ;;
+    colors) colors; follow ;;
+    follow) colors; follow changed ;;
+    wheel-first) [ -z "$(wheel_action)" ] && wheel 'Change Opacity' ;;
     wheel-on) wheel 'Change Opacity' ;;
-    wheel-off) [ "$(kreadconfig6 --file kwinrc --group MouseBindings --key CommandTitlebarWheel)" = 'Change Opacity' ] && wheel --delete '' ;;
+    wheel-off) [ "$(wheel_action)" = 'Change Opacity' ] && wheel --delete '' ;;
 esac
 exit 0

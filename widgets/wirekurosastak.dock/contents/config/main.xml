@@ -19,15 +19,19 @@
             <default>true</default>
         </entry>
         <entry name="middleMenu" type="Bool">
-            <label>Open the start menu over the middle of the panel. The Veil global theme turns this on.</label>
-            <default>false</default>
+            <label>Open the start menu over the middle of the panel.</label>
+            <default>true</default>
         </entry>
         <entry name="appColors" type="Bool">
-            <label>Give Konsole, KWrite and Kate the colors of Veil. The Veil global theme turns this on.</label>
-            <default>false</default>
+            <label>Give Konsole, KWrite and Kate the colors of Veil, while a Veil color scheme is in use.</label>
+            <default>true</default>
         </entry>
         <entry name="wheelOpacity" type="Bool">
             <label>The mouse wheel on a title bar changes the transparency of the window.</label>
+            <default>true</default>
+        </entry>
+        <entry name="wheelSet" type="Bool">
+            <label>Not in the settings window: the wheel was set up once. After that only its box changes it.</label>
             <default>false</default>
         </entry>
     </group>

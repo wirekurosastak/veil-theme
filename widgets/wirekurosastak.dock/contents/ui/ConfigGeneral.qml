@@ -55,7 +55,7 @@ KCM.SimpleKCM {
         QtControls.CheckBox {
             id: colorsCheckBox
             Kirigami.FormData.label: i18nc("@label", "Colors:")
-            text: i18nc("@option:check", "Add the Veil colors to Konsole, KWrite and Kate")
+            text: i18nc("@option:check", "Add the Veil colors to Konsole, KWrite and Kate, and let Konsole follow the theme")
         }
 
         QtControls.CheckBox {

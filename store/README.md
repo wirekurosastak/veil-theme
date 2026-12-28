@@ -64,4 +64,6 @@ Pictures: the wallpaper itself
 ### Dock Hover Effect
 Pictures: 2-apps
 
-> The app icons of your panel grow a little under the mouse, like in a dock, a small number shows how many windows an app has, and the minimize animation always flies to the right icon. It can also hide the network icon while a cable works: it comes back on Wi-Fi or without internet. Add it to your panel. It is invisible, right-click it in edit mode for the settings. With the Veil global theme it also adds the Veil colors to Konsole, KWrite and Kate; without it, that is off. Files that are already there are kept. Optional: scroll on a title bar to change the transparency of the window, and open the start menu over the middle of the panel.
+> The app icons of your panel grow a little under the mouse, like in a dock, a small number shows how many windows an app has, and the minimize animation always flies to the right icon. The start menu opens over the middle of the panel, and scrolling on a title bar changes the transparency of the window. The network icon hides while a cable works: it comes back on Wi-Fi or without internet. Add it to your panel. It is invisible, right-click it in edit mode for the settings: all of this can be turned off there.
+>
+> With a Veil color scheme it also adds the Veil colors to Konsole, KWrite and Kate, and Konsole follows when you switch themes. Files that are already there, and a default profile of your own, are kept.

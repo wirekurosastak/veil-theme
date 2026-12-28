@@ -1,5 +1,9 @@
 # Changes
 
+## Dock Hover Effect 1.8
+- Konsole follows the theme: it leaves the Veil profile when you switch to another theme, and takes it again when you come back. A default profile of your own is never touched.
+- Everything in the settings is on from the start: also the start menu in the middle, and the mouse wheel on title bars. The Veil colors are only added while a Veil color scheme is in use.
+
 ## 2.4
 - Clearer glass on the panel, the menu, popups, tooltips and desktop widgets. Text over a white window has less contrast than before (2.8 instead of 4.6).
 - The start menu opens over the middle of the panel, also when the panel gets long (Dock Hover Effect 1.7).

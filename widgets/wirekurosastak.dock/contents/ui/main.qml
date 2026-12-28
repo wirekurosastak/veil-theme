@@ -125,15 +125,36 @@ PlasmoidItem {
         active: Plasmoid.configuration.middleMenu
     }
 
-    // At start only the colors are looked after, in case they are missing. The wheel is set when its box is ticked or cleared.
+    // After the start the colors are looked after, in case they are missing. The wheel is set up once, then only when its box changes.
     readonly property bool appColors: Plasmoid.configuration.appColors
     readonly property bool wheelOpacity: Plasmoid.configuration.wheelOpacity
     onAppColorsChanged: if (appColors) apps.item?.run("colors")
     onWheelOpacityChanged: apps.item?.run(wheelOpacity ? "wheel-on" : "wheel-off")
+    // A new color scheme means a new theme. It arrives in steps, so wait for the last one.
+    // (Kirigami's colors stay black in an invisible widget.)
+    SystemPalette {
+        id: colors
+        onPaletteChanged: themeChange.restart()
+    }
+    Timer {
+        id: themeChange
+        interval: 1500
+        running: true
+        onTriggered: {
+            if (root.appColors && known !== String(colors.window)) {
+                apps.item?.run(known === "" ? "colors" : "follow");
+            }
+            if (root.wheelOpacity && !Plasmoid.configuration.wheelSet) {
+                apps.item?.run("wheel-first");
+            }
+            Plasmoid.configuration.wheelSet = true;
+            known = String(colors.window);
+        }
+        property string known: ""
+    }
     Loader {
         id: apps
         source: "Apps.qml"
-        onLoaded: if (root.appColors) item.run("colors")
     }
 
     NetworkIcon {
