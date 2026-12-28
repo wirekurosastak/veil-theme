@@ -9,6 +9,8 @@ For updates: raise `VERSION` in `build.py` (Plasma keeps old graphics otherwise)
 
 Update the existing store page, do not create a new one: people who have the theme are only told about new files there. Never change the ids `veil` and `wirekurosastak.dock`.
 
+On the page, Edit Product > Files: add the new file, fill in its version, then remove the old one. Give the new file a name of its own first, such as `veil-global-theme-2.3.tar.gz`. The site puts a date into a name it already knows, and that breaks `.tar.gz`.
+
 Categories are named as Plasma's own download dialogs list them; the site calls some of them differently. Pictures are in `pictures/`, the site takes five at most and one at a time. Names may not have brackets in them. Fill in the version of the file too, not only the version of the product.
 
 | Upload | Page | File in `release/` | Category | License | Key in `ids.json` |
@@ -62,4 +64,4 @@ Pictures: the wallpaper itself
 ### Dock Hover Effect
 Pictures: 2-apps
 
-> The app icons of your panel grow a little under the mouse, like in a dock, a small number shows how many windows an app has, and the minimize animation always flies to the right icon. It can also hide the network icon while a cable works: it comes back on Wi-Fi or without internet. Add it to your panel. It is invisible, right-click it in edit mode for the settings. With the Veil global theme it also adds the Veil colors to Konsole, KWrite and Kate; without it, that is off.
+> The app icons of your panel grow a little under the mouse, like in a dock, a small number shows how many windows an app has, and the minimize animation always flies to the right icon. It can also hide the network icon while a cable works: it comes back on Wi-Fi or without internet. Add it to your panel. It is invisible, right-click it in edit mode for the settings. With the Veil global theme it also adds the Veil colors to Konsole, KWrite and Kate; without it, that is off. Files that are already there are kept. Optional: scroll on a title bar to change the transparency of the window.

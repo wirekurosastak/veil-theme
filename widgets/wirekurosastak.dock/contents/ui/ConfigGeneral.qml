@@ -13,6 +13,7 @@ KCM.SimpleKCM {
     property alias cfg_windowCount: countCheckBox.checked
     property alias cfg_quietNetwork: networkCheckBox.checked
     property alias cfg_appColors: colorsCheckBox.checked
+    property alias cfg_wheelOpacity: wheelCheckBox.checked
 
     Kirigami.FormLayout {
         RowLayout {
@@ -48,6 +49,17 @@ KCM.SimpleKCM {
             id: colorsCheckBox
             Kirigami.FormData.label: i18nc("@label", "Colors:")
             text: i18nc("@option:check", "Add the Veil colors to Konsole, KWrite and Kate")
+        }
+
+        QtControls.CheckBox {
+            id: wheelCheckBox
+            Kirigami.FormData.label: i18nc("@label", "Transparency:")
+            text: i18nc("@option:check", "Scroll on a title bar to change it, for any window")
+        }
+        QtControls.Label {
+            text: i18nc("@info", "New Konsole windows then show what is behind them without blur.")
+            font: Kirigami.Theme.smallFont
+            opacity: 0.75
         }
     }
 }

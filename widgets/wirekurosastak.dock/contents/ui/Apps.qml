@@ -5,11 +5,14 @@
 import QtQuick
 import org.kde.plasma.plasma5support as P5Support
 
-// A global theme cannot bring colors for Konsole, KWrite and Kate, so this copies them into place.
+// Settings of other programs, which a global theme cannot bring along: see apply.sh.
 P5Support.DataSource {
     readonly property string script: decodeURIComponent(Qt.resolvedUrl("../apps/apply.sh").toString().replace("file://", ""))
 
+    function run(what: string): void {
+        connectSource("sh '" + script.replace(/'/g, "'\\''") + "' " + what);
+    }
+
     engine: "executable"
-    connectedSources: ["sh '" + script.replace(/'/g, "'\\''") + "'"]
     onNewData: source => disconnectSource(source)
 }

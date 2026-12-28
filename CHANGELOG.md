@@ -1,5 +1,9 @@
 # Changes
 
+## Dock Hover Effect 1.6
+- New setting, off by default: scroll on a title bar to change the transparency of the window.
+- The panel no longer keeps redrawing itself while the mouse rests on it.
+
 ## 2.3
 - Konsole, KWrite and Kate get their Veil colors together with the desktop layout. Nothing to copy by hand. Files you already have, and your own default Konsole profile, are kept.
 

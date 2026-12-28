@@ -17,7 +17,7 @@ import org.kde.kirigami as Kirigami
 // minimize animation (such as Magic Lamp) flies to the wrong icon.
 //
 // And it shows how many windows an app has, see WindowCount.qml, and looks after the network icon
-// in the system tray, see NetworkIcon.qml. RoundPopups.qml keeps popups round. AppColors.qml is for Konsole and Kate.
+// in the system tray, see NetworkIcon.qml. RoundPopups.qml keeps popups round. Apps.qml is for Konsole, Kate and the title bars.
 PlasmoidItem {
     id: root
 
@@ -116,9 +116,15 @@ PlasmoidItem {
 
     RoundPopups {}
 
+    // At start only the colors are looked after, in case they are missing. The wheel is set when its box is ticked or cleared.
+    readonly property bool appColors: Plasmoid.configuration.appColors
+    readonly property bool wheelOpacity: Plasmoid.configuration.wheelOpacity
+    onAppColorsChanged: if (appColors) apps.item?.run("colors")
+    onWheelOpacityChanged: apps.item?.run(wheelOpacity ? "wheel-on" : "wheel-off")
     Loader {
-        active: Plasmoid.configuration.appColors
-        source: "AppColors.qml"
+        id: apps
+        source: "Apps.qml"
+        onLoaded: if (root.appColors) item.run("colors")
     }
 
     NetworkIcon {
@@ -135,11 +141,13 @@ PlasmoidItem {
             }
             root.update();
         }
-        onPointChanged: root.moved = true
     }
 
     // Follow the mouse once per drawn frame. A fast mouse reports far more often than that.
+    // Watch the position, not the handler's point: Qt reports a resting mouse again after every frame, and that would never end.
+    readonly property point mouse: hover.point.position
     property bool moved: false
+    onMouseChanged: moved = true
     FrameAnimation {
         running: root.moved && hover.hovered
         onTriggered: {
