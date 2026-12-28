@@ -18,5 +18,9 @@
             <label>Show the network icon only on Wi-Fi or without internet.</label>
             <default>true</default>
         </entry>
+        <entry name="appColors" type="Bool">
+            <label>Give Konsole, KWrite and Kate the colors of Veil. The Veil global theme turns this on.</label>
+            <default>false</default>
+        </entry>
     </group>
 </kcfg>

@@ -19,7 +19,6 @@ Categories are named as Plasma's own download dialogs list them; the site calls 
 | Veil Wallpaper | https://store.kde.org/p/2385613 | `veil-wallpaper.tar.gz` | KDE Wallpaper (other) | CC-BY-SA | `wallpaper` |
 | Dock Hover Effect | https://store.kde.org/p/2385612 | `wirekurosastak.dock.plasmoid` | Plasma 6 Extensions | GPLv2 or later | `plasmoids` |
 | **Veil** (global theme) | https://store.kde.org/p/2385614 | `veil-global-theme.tar.gz` | Global Themes (Plasma 6) | GPLv3 | upload last |
-| Optional: terminal and editor, not uploaded | | `veil-konsole-and-kate.zip` | Konsole color schemes | MIT | |
 
 ## Texts
 
@@ -31,7 +30,8 @@ Pictures: 1-menu, 2-apps, 3-widgets, 4-lockscreen, white-menu
 > - Glass you can read: text keeps its contrast even with a white window right behind it
 > - Popups, desktop widgets, notifications and the lock screen all match
 > - Follows your accent color, and works on every screen edge
-> - A calm floating panel. Tick "Desktop and window layout" while applying to get it
+> - Konsole, KWrite and Kate get matching colors
+> - A calm floating panel. Tick "Desktop and window layout" while applying to get it, and the colors for Konsole, KWrite and Kate
 >
 > Made for Plasma 6.8.
 >
@@ -62,4 +62,4 @@ Pictures: the wallpaper itself
 ### Dock Hover Effect
 Pictures: 2-apps
 
-> The app icons of your panel grow a little under the mouse, like in a dock, a small number shows how many windows an app has, and the minimize animation always flies to the right icon. It can also hide the network icon while a cable works: it comes back on Wi-Fi or without internet. Add it to your panel. It is invisible, right-click it in edit mode for the settings.
+> The app icons of your panel grow a little under the mouse, like in a dock, a small number shows how many windows an app has, and the minimize animation always flies to the right icon. It can also hide the network icon while a cable works: it comes back on Wi-Fi or without internet. Add it to your panel. It is invisible, right-click it in edit mode for the settings. With the Veil global theme it also adds the Veil colors to Konsole, KWrite and Kate; without it, that is off.

@@ -5,8 +5,9 @@ import glob, json, os, shutil
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import clock, colors, controls, editor, frames, glass, icons, panelshape, terminal
 
-VERSION = '2.2.1'
+VERSION = '2.3'
 ID = 'veil'
+WIDGET = 'wirekurosastak.dock'
 DIST = 'dist/'
 STYLE, GLOBAL, WALL = f'{DIST}plasma/desktoptheme/{ID}/', f'{DIST}plasma/look-and-feel/{ID}/', f'{DIST}wallpapers/{ID}/'
 AUTHOR, BREEZE = {'Name': 'wirekurosastak'}, {'Name': 'KDE Visual Design Group'}
@@ -67,6 +68,13 @@ def plasma_style():
     metadata(STYLE, {'Description': 'Breeze, seen through dark glass', 'Authors': [AUTHOR, BREEZE], 'License': 'LGPL-2.1-or-later', 'Version': VERSION, 'EnabledByDefault': True}, **{'X-Plasma-API': '5.0', 'KPackageStructure': 'Plasma/Theme'})
 
 
+def widget():
+    """The dock widget also carries the Konsole and Kate colors: a global theme cannot."""
+    shutil.copytree('widgets/' + WIDGET, f'{DIST}plasma/plasmoids/{WIDGET}')
+    for colours in glob.glob(DIST + 'konsole/*') + glob.glob(DIST + 'org.kde.syntax-highlighting/themes/*'):
+        shutil.copy(colours, f'{DIST}plasma/plasmoids/{WIDGET}/contents/apps/')
+
+
 def wallpaper():
     os.makedirs(WALL + 'contents/images')
     for picture in glob.glob('wallpaper/*x*.png'):
@@ -97,6 +105,7 @@ if __name__ == '__main__':
     icons.build(f'{DIST}icons/{ID}')
     terminal.build(DIST + 'konsole/')
     editor.build(DIST + 'org.kde.syntax-highlighting/themes/')
+    widget()
     wallpaper()
     global_theme()
     print('built', sum(len(files) for _, _, files in os.walk(DIST)), 'files')

@@ -29,10 +29,7 @@ pack('veil-plasma-style', 'dist/plasma/desktoptheme/veil', 'LGPL-2.1-or-later')
 pack('veil-icons', 'dist/icons/veil', 'GPL-3.0-or-later', 'LGPL-3.0-or-later')
 pack('veil-wallpaper', 'dist/wallpapers/veil', 'CC-BY-SA-4.0')
 shutil.copy('dist/color-schemes/Veil.colors', 'release/')
-with zipfile.ZipFile('release/veil-konsole-and-kate.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-    for f in ('dist/konsole/Veil.colorscheme', 'dist/konsole/Veil.profile', 'dist/org.kde.syntax-highlighting/themes/veil.theme', 'store/konsole-and-kate.txt'):
-        z.write(f, 'README.txt' if f.endswith('.txt') else os.path.basename(f))
-for widget in glob.glob('widgets/*'):
+for widget in glob.glob('dist/plasma/plasmoids/*'):
     with zipfile.ZipFile(f'release/{os.path.basename(widget)}.plasmoid', 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(glob.glob(widget + '/**', recursive=True)):
             if os.path.isfile(f):

@@ -1,5 +1,8 @@
 # Changes
 
+## 2.3
+- Konsole, KWrite and Kate get their Veil colors together with the desktop layout. Nothing to copy by hand. Files you already have, and your own default Konsole profile, are kept.
+
 ## 2.2
 - The panel is a little taller, and the app icons grow with it instead of staying at 32 pixels.
 - Popups keep their round corners when a window touches the panel.

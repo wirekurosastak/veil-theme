@@ -7,7 +7,9 @@ panels().forEach(function (panel) {
     panel.opacity = "translucent";
     // Lifts the icon under the mouse, and shows the network icon only on Wi-Fi or without internet
     if (knownWidgetTypes.indexOf("wirekurosastak.dock") >= 0) {
-        panel.addWidget("wirekurosastak.dock");
+        var dock = panel.addWidget("wirekurosastak.dock");
+        dock.currentConfigGroup = ["General"];
+        dock.writeConfig("appColors", true);    // Konsole, KWrite and Kate too
     }
     panel.widgets("org.kde.plasma.systemtray").forEach(setUpTray);
 });

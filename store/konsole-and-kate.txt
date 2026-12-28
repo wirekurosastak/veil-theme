@@ -1,6 +1,0 @@
-Veil for Konsole, KWrite and Kate
-
-Konsole: copy Veil.colorscheme and Veil.profile to ~/.local/share/konsole/
-         then Settings > Manage Profiles > Veil > Set as Default.
-KWrite, Kate: copy veil.theme to ~/.local/share/org.kde.syntax-highlighting/themes/
-         They use it by themselves together with the Veil color scheme.

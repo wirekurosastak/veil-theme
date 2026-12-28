@@ -32,13 +32,14 @@ ENV
     echo '<machine><device udi="/org/kde/solid/fakehw/computer"><property key="name">Computer</property><property key="vendor">Veil</property></device></machine>' > "$L/devices.xml"
     # packages, installed the way System Settings does it
     ( . "$L/env"; cd "$ROOT/release" || exit 1
-      kpackagetool6 -t Plasma/LookAndFeel -i veil-global-theme.tar.gz && kpackagetool6 -t Plasma/Theme -i veil-plasma-style.tar.gz && kpackagetool6 -t Plasma/Applet -i wirekurosastak.dock.plasmoid || exit 1
+      # the parts come from release/ and not from the store, so the global theme must not ask for them
+      mkdir "$L/global" && tar xzf veil-global-theme.tar.gz -C "$L/global" && python3 -c 'import json, sys; p = sys.argv[1]; d = json.load(open(p)); d.pop("X-KPackage-Dependencies", None); json.dump(d, open(p, "w"))' "$L/global/veil/metadata.json" || exit 1
+      kpackagetool6 -t Plasma/LookAndFeel -i "$L/global/veil" && kpackagetool6 -t Plasma/Theme -i veil-plasma-style.tar.gz && kpackagetool6 -t Plasma/Applet -i wirekurosastak.dock.plasmoid || exit 1
       tar xzf veil-icons.tar.gz -C "$L/data/icons" && tar xzf veil-wallpaper.tar.gz -C "$L/data/wallpapers" && cp Veil.colors "$L/data/color-schemes/" || exit 1
-      mkdir -p "$L/data/konsole" "$L/data/org.kde.syntax-highlighting/themes"; python3 -m zipfile -e veil-konsole-and-kate.zip "$L/data/konsole"; mv "$L/data/konsole/veil.theme" "$L/data/org.kde.syntax-highlighting/themes/" ) > "$L/install.log" 2>&1 || { cat "$L/install.log"; return 1; }
+    ) > "$L/install.log" 2>&1 || { cat "$L/install.log"; return 1; }
     # there is no network in here: keep its error icon behind the arrow
     sed -i 's/"org.kde.kdeconnect"\]/"org.kde.kdeconnect", "org.kde.plasma.networkmanagement"]/' "$L/data/plasma/look-and-feel/veil/contents/layouts/org.kde.plasma.desktop-layout.js"
     printf '[General]\nLastSeenVersion=99.0.0\n' > "$L/config/plasma-welcomerc"
-    printf '[Desktop Entry]\nDefaultProfile=Veil.profile\n' > "$L/config/konsolerc"
     printf '[General]\nXftAntialias=true\nXftSubPixel=none\n' > "$L/config/kdeglobals"
     cat > "$L/session.sh" <<SESSION
 unset DISPLAY
@@ -72,6 +73,9 @@ stop() {
     mountpoint -q "$L/run/doc" && fusermount3 -uz "$L/run/doc"      # the document portal, never delete through it
     rm -rf --one-file-system "$L"
 }
+
+# without a running lab these would reach your own desktop
+case $1 in run|open|input|shot) [ -e "$L/up" ] || { echo "the lab is not running" >&2; exit 1; } ;; esac
 
 case $1 in
     start) shift; start "$@" ;;

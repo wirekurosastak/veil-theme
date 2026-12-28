@@ -12,6 +12,7 @@ KCM.SimpleKCM {
     property alias cfg_zoom: zoomSlider.value
     property alias cfg_windowCount: countCheckBox.checked
     property alias cfg_quietNetwork: networkCheckBox.checked
+    property alias cfg_appColors: colorsCheckBox.checked
 
     Kirigami.FormLayout {
         RowLayout {
@@ -41,6 +42,12 @@ KCM.SimpleKCM {
             id: networkCheckBox
             Kirigami.FormData.label: i18nc("@label", "System tray:")
             text: i18nc("@option:check", "Show the network icon only on Wi-Fi or without internet")
+        }
+
+        QtControls.CheckBox {
+            id: colorsCheckBox
+            Kirigami.FormData.label: i18nc("@label", "Colors:")
+            text: i18nc("@option:check", "Add the Veil colors to Konsole, KWrite and Kate")
         }
     }
 }

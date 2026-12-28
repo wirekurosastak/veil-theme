@@ -99,7 +99,7 @@ rc.read(STYLE + 'plasmarc')
 check('desktop widgets keep their glass color', rc.get('ContrastEffect', 'contrast', fallback='') != '1.0')
 
 # --- packages
-meta = glob.glob('dist/**/metadata.json', recursive=True) + glob.glob('widgets/*/metadata.json')
+meta = glob.glob('dist/**/metadata.json', recursive=True)
 wrong = []
 for f in meta:
     k = json.load(open(f))['KPlugin']
@@ -131,6 +131,8 @@ check('no private paths or addresses', [f for top in ('dist', 'widgets') for r, 
                                         if not f.endswith(('.png', '.jpg')) and secret.search(re.sub(rb'(?m)^.*SPDX-FileCopyrightText.*$', b'', read(f)))])
 
 # --- widget
+apps = 'dist/plasma/plasmoids/wirekurosastak.dock/contents/apps/'
+check('the widget brings the Konsole and Kate colors', [f for f in ('apply.sh', 'Veil.colorscheme', 'Veil.profile', 'veil.theme') if not os.path.exists(apps + f)])
 if lint := shutil.which('qmllint-qt6'):
     faults = []
     for q in glob.glob('widgets/*/contents/**/*.qml', recursive=True):

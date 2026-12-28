@@ -17,7 +17,7 @@ import org.kde.kirigami as Kirigami
 // minimize animation (such as Magic Lamp) flies to the wrong icon.
 //
 // And it shows how many windows an app has, see WindowCount.qml, and looks after the network icon
-// in the system tray, see NetworkIcon.qml. RoundPopups.qml keeps popups round.
+// in the system tray, see NetworkIcon.qml. RoundPopups.qml keeps popups round. AppColors.qml is for Konsole and Kate.
 PlasmoidItem {
     id: root
 
@@ -115,6 +115,11 @@ PlasmoidItem {
     }
 
     RoundPopups {}
+
+    Loader {
+        active: Plasmoid.configuration.appColors
+        source: "AppColors.qml"
+    }
 
     NetworkIcon {
         id: network
