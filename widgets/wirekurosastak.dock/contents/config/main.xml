@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="zoom" type="Int">
+            <label>How much the icon under the mouse grows, in percent.</label>
+            <default>20</default>
+            <min>0</min>
+            <max>50</max>
+        </entry>
+        <entry name="windowCount" type="Bool">
+            <label>Show on the icon how many windows an app has.</label>
+            <default>true</default>
+        </entry>
+        <entry name="quietNetwork" type="Bool">
+            <label>Show the network icon only on Wi-Fi or without internet.</label>
+            <default>true</default>
+        </entry>
+    </group>
+</kcfg>

@@ -1,0 +1,29 @@
+# Changes
+
+## 2.2
+- The panel is a little taller, and the app icons grow with it instead of staying at 32 pixels.
+- Popups keep their round corners when a window touches the panel.
+
+## 2.1
+- The number of open windows is shown on the icon of an app, from two up. It replaces the small dark dot.
+- The open tab and the widget whose popup is open are marked with one short line, like the active app. The boxes of 2.0 are gone.
+- App icons keep their colors under the mouse. They grow, that is enough.
+- The media player icon stays behind the tray's arrow.
+- The dock effect needs about half as much processor time.
+
+## 2.0
+Looks
+- New wallpaper, made for Veil, in four screen shapes up to 5120x2160.
+- Popups have proper headers and footers. Earlier versions lost them.
+- The open tab, and the widget whose popup is open, get a soft highlight instead of a thin line.
+- A longer line marks the active app in the taskbar, a short one the other running apps.
+- New analog clock face, snap preview, pager, menu bar and group frames.
+- KWrite, KCalc, System Monitor, Gwenview and KMail icons join the set.
+- KWrite and Kate use Veil's colors by themselves.
+
+Works better
+- Text on the glass stays readable over bright windows: contrast over a white page went from about 3 to more than 5.
+- Desktop widgets have the color of the glass, not gray.
+- The network icon still shows only on Wi-Fi or without internet, but Plasma's own widget is used for it. The copied one is gone, so Plasma updates cannot break it.
+- The dock effect has settings: how much icons grow, and the network rule.
+- The global theme brings its colors along even if the separate color scheme is missing.

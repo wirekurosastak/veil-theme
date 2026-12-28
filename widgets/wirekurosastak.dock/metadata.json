@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "wirekurosastak.dock",
+        "Name": "Dock Hover Effect",
+        "Name[hu]": "Dokkszerű ikonkiemelés",
+        "Description": "Lifts the app icons of the panel under the mouse, shows how many windows an app has, aims the minimize animation at the right icon, and shows the network icon only on Wi-Fi or without internet. Invisible, except in edit mode.",
+        "Icon": "zoom-in",
+        "Category": "Windows and Tasks",
+        "License": "GPL-2.0-or-later",
+        "Version": "1.4.1",
+        "Authors": [
+            {
+                "Name": "wirekurosastak"
+            }
+        ],
+        "Description[hu]": "Kiemeli a panel ikonjait az egér alatt, mutatja, hány ablaka van egy alkalmazásnak, a kis méretre tevés animációját a jó ikonhoz igazítja, és csak Wi-Fin vagy internet nélkül mutatja a hálózat ikonját. Csak szerkesztő módban látszik."
+    },
+    "X-Plasma-API-Minimum-Version": "6.8"
+}

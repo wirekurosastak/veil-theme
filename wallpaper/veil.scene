@@ -1,0 +1,48 @@
+# The Veil wallpaper. Heights are fractions of the screen (0 = top), twist is in turns.
+# fold: how many across the cloth, start, how it wanders along the cloth, depth
+
+cloth   # the far veil, out of focus
+centre  0.334 0.277 0.242 0.261 0.298 0.3 0.253 0.202
+half    0.199 0.197 0.187 0.216 0.186 0.211
+twist   0.102 0.067 -0.013 -0.035 -0.028 -0.086 -0.156 -0.159
+open    1 1
+fold    1.061 0.915 0.009 0.127
+fold    3.981 0.947 -0.542 0.043
+round   0.206
+light   0.2
+absorb  0.25
+blur    0.015
+hem     0
+fade    0.25
+colours 142236 5f86ad 6c80b4
+
+cloth   # the main veil
+centre  0.641 0.594 0.501 0.389 0.331 0.334 0.348 0.321
+half    0.225 0.325 0.359 0.361 0.316 0.272 0.273
+twist   0.029 -0.038 -0.168 -0.268 -0.312 -0.4 -0.533 -0.61
+open    0.876 0.901 0.911 0.972 1.03 0.854
+fold    1.487 0.033 -0.569 0.228
+fold    2.07 0.204 0.172 0.105
+fold    6.662 0.078 -0.452 0.011
+round   0.414
+light   0.78
+absorb  0.45
+blur    0
+hem     1
+fade    0.12
+colours 223a57 b9d8f5 c2cdf5
+
+cloth   # the near veil, low, behind the panel
+centre  0.931 0.876 0.844 0.839 0.843 0.848 0.823 0.775
+half    0.133 0.174 0.135 0.163 0.186 0.184
+twist   0.248 0.154 0.096 0.09 0.036 -0.058 -0.094 -0.104
+open    1 1
+fold    0.998 0.116 -0.139 0.184
+fold    2.732 0.927 0.611 0.067
+round   0.45
+light   0.24
+absorb  0.35
+blur    0.003
+hem     0.4
+fade    0.2
+colours 1d3149 8fb6dc 8fbcd6

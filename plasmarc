@@ -1,0 +1,19 @@
+[Wallpaper]
+defaultWallpaperTheme=veil
+defaultFileSuffix=.png
+defaultWidth=3840
+defaultHeight=2160
+
+[AdaptiveTransparency]
+enabled=true
+
+# Desktop widgets blur the wallpaper themselves. Without these values Plasma lowers its contrast
+# to 0.45 on dark themes, and every widget turns gray.
+[ContrastEffect]
+enabled=true
+contrast=1.0
+intensity=1.0
+saturation=1.15
+
+[BlurBehindEffect]
+enabled=true
