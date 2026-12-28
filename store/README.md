@@ -9,22 +9,22 @@ For updates: raise `VERSION` in `build.py` (Plasma keeps old graphics otherwise)
 
 Update the existing store page, do not create a new one: people who have the theme are only told about new files there. Never change the ids `veil` and `wirekurosastak.dock`.
 
-Categories are named as Plasma's own download dialogs list them. Pictures are in `pictures/`.
+Categories are named as Plasma's own download dialogs list them; the site calls some of them differently. Pictures are in `pictures/`, the site takes five at most and one at a time. Names may not have brackets in them. Fill in the version of the file too, not only the version of the product.
 
-| Upload | File in `release/` | Category | License | Key in `ids.json` |
-|---|---|---|---|---|
-| Veil (Plasma style) | `veil-plasma-style.tar.gz` | Plasma Theme | LGPL | `plasma-themes` |
-| Veil (color scheme) | `Veil.colors` | KDE Color Scheme | LGPL | `colorschemes` |
-| Veil (icons) | `veil-icons.tar.gz` | KDE Icon Theme | GPLv3 | `icons` |
-| Veil (wallpaper) | `veil-wallpaper.tar.gz` | KDE Wallpaper (other) | CC-BY-SA | `wallpaper` |
-| Dock Hover Effect | `wirekurosastak.dock.plasmoid` | Plasma 6 Extensions | GPLv2 or later | `plasmoids` |
-| **Veil (global theme)** | `veil-global-theme.tar.gz` | Global Themes (Plasma 6) | GPLv3 or later | upload last |
-| Optional: terminal and editor | `veil-konsole-and-kate.zip` | Konsole color schemes | MIT | |
+| Upload | Page | File in `release/` | Category | License | Key in `ids.json` |
+|---|---|---|---|---|---|
+| Veil Plasma Style | https://store.kde.org/p/2385610 | `veil-plasma-style.tar.gz` | Plasma Theme | LGPLv3 | `plasma-themes` |
+| Veil Color Scheme | https://store.kde.org/p/2385609 | `Veil.colors` | KDE Color Scheme | LGPLv2 | `colorschemes` |
+| Veil Icons | https://store.kde.org/p/2385611 | `veil-icons.tar.gz` | KDE Icon Theme | GPLv3 | `icons` |
+| Veil Wallpaper | https://store.kde.org/p/2385613 | `veil-wallpaper.tar.gz` | KDE Wallpaper (other) | CC-BY-SA | `wallpaper` |
+| Dock Hover Effect | https://store.kde.org/p/2385612 | `wirekurosastak.dock.plasmoid` | Plasma 6 Extensions | GPLv2 or later | `plasmoids` |
+| **Veil** (global theme) | https://store.kde.org/p/2385614 | `veil-global-theme.tar.gz` | Global Themes (Plasma 6) | GPLv3 | upload last |
+| Optional: terminal and editor, not uploaded | | `veil-konsole-and-kate.zip` | Konsole color schemes | MIT | |
 
 ## Texts
 
 ### Veil (global theme)
-Pictures: 1-menu, 2-apps, 3-widgets, 4-lockscreen, notifications, white-menu
+Pictures: 1-menu, 2-apps, 3-widgets, 4-lockscreen, white-menu
 
 > Familiar Plasma, refined: dark glass, slate blue, one quiet accent.
 >
@@ -33,28 +33,28 @@ Pictures: 1-menu, 2-apps, 3-widgets, 4-lockscreen, notifications, white-menu
 > - Follows your accent color, and works on every screen edge
 > - A calm floating panel. Tick "Desktop and window layout" while applying to get it
 >
-> Made for Plasma 6.8. The text editors KWrite and Kate pick up the colors with the optional terminal and editor package. For Konsole, choose the Veil profile.
+> Made for Plasma 6.8.
 >
 > Icons: Ant by EliverLara and deepin-icon-theme by Deepin Technology, GPLv3, recolored. Shapes of the controls: Breeze by the KDE Visual Design Group.
 
 Tags: dark, glass, blur, slate, blue, minimal, plasma6, breeze
 
-### Veil (Plasma style)
+### Veil Plasma Style
 Pictures: 1-menu, calendar, volume, notifications, 3-widgets
 
 > Breeze, seen through dark glass. Soft edges, readable text over any window, popup headers, a matching analog clock. Uses your color scheme and accent color, dark or light. Part of the Veil global theme.
 
-### Veil (color scheme)
+### Veil Color Scheme
 Pictures: 2-apps
 
 > Slate blue neutrals with one ice blue accent. All text has at least 4.5:1 contrast on its background. Part of the Veil global theme.
 
-### Veil (icons)
+### Veil Icons
 Pictures: 1-menu, 2-apps
 
 > Breeze Dark with calm new icons for Settings, Discover, Files, Terminal, KWrite, KCalc, System Monitor, Gwenview and KMail. Shapes from Ant by EliverLara and deepin-icon-theme by Deepin Technology (GPLv3), recolored. Needs Breeze Dark. Part of the Veil global theme.
 
-### Veil (wallpaper)
+### Veil Wallpaper
 Pictures: the wallpaper itself
 
 > Sheer cloth folding in the dark. Made for the Veil global theme. 1920x1080, 3840x2160, 3840x2400 and 5120x2160.
