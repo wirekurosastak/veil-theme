@@ -1,5 +1,8 @@
 # Changes
 
+## Dock Hover Effect 1.10.1
+- Same as 1.10. The store gave some people the files of 1.9 under the name 1.10, and this brings them the right ones.
+
 ## Dock Hover Effect 1.10
 - An icon grows only once a click would reach it, and stays large while the mouse is on it. Its neighbours stay as they are. Before, it shrank again when its tooltip appeared.
 - The lock screen shows the Veil wallpaper too, also where the distribution sets its own picture, like Fedora. A picture you chose yourself is kept.
