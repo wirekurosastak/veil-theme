@@ -30,6 +30,10 @@
             <label>The mouse wheel on a title bar changes the transparency of the window.</label>
             <default>true</default>
         </entry>
+        <entry name="lockScreen" type="Bool">
+            <label>The lock screen shows the wallpaper of Veil, while Veil is in use. A picture of your own is kept.</label>
+            <default>true</default>
+        </entry>
         <entry name="smoothAnimations" type="Bool">
             <label>Animations use the refresh rate of the monitor they are on, from the next login.</label>
             <default>true</default>

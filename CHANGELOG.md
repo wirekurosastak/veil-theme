@@ -1,5 +1,9 @@
 # Changes
 
+## Dock Hover Effect 1.10
+- An icon grows only once a click would reach it, and stays large while the mouse is on it. Its neighbours stay as they are. Before, it shrank again when its tooltip appeared.
+- The lock screen shows the Veil wallpaper too, also where the distribution sets its own picture, like Fedora. A picture you chose yourself is kept.
+
 ## Dock Hover Effect 1.9
 - Smooth animations on every monitor, for example when you go from one tray popup to another. Qt times them by the first monitor, so a slow one in that place made them choppy on the fast one too. Works from the next login, on by default.
 

@@ -7,6 +7,8 @@
 #   wheel-first the same as wheel-on, unless the wheel already does something else
 #   wheel-on    the mouse wheel on a title bar changes the transparency of the window
 #   wheel-off   takes that back
+#   lock-on     the lock screen shows the wallpaper of the Veil theme in use. A picture of your own is kept
+#   lock-off    takes that back
 #   smooth-on   from the next login, animations use the refresh rate of the monitor they are on. Qt uses the one of the first monitor
 #   smooth-off  takes that back
 cd "$(dirname "$0")" || exit 1
@@ -60,6 +62,19 @@ wheel() {
     dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure
 }
 
+# The global theme cannot set this, and distributions such as Fedora put their own picture there.
+lock() {
+    file=${XDG_CONFIG_HOME:-$HOME/.config}/kscreenlockerrc
+    now=$(sed -n '/^\[Greeter\]\[Wallpaper\]\[org.kde.image\]\[General\]$/,/^\[/s/^Image=//p' "$file" 2> /dev/null)
+    case $now in ''|*/wallpapers/veil|*/wallpapers/veil/|*/wallpapers/veil-*) ;; *) return ;; esac
+    theme=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage)
+    case $1$theme in onveil*) [ -d "$data/wallpapers/$theme" ] && set -- "$data/wallpapers/$theme/" ;; *) set -- --delete '' ;; esac
+    [ "$1" = on ] && return
+    for key in Image PreviewImage; do
+        kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key $key "$@"
+    done
+}
+
 smooth_folder=${XDG_CONFIG_HOME:-$HOME/.config}/plasma-workspace/env
 smooth_file=$smooth_folder/veil-smooth-animations.sh
 
@@ -77,6 +92,8 @@ case $1 in
     wheel-first) [ -z "$(wheel_action)" ] && wheel 'Change Opacity' ;;
     wheel-on) wheel 'Change Opacity' ;;
     wheel-off) [ "$(wheel_action)" = 'Change Opacity' ] && wheel --delete '' ;;
+    lock-on) lock on ;;
+    lock-off) lock off ;;
     smooth-on) smooth ;;
     smooth-off) rm -f "$smooth_file" ;;
 esac

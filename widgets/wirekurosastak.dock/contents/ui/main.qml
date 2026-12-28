@@ -8,8 +8,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 
-// An invisible widget: it watches the mouse over its panel and lifts the app icon under it,
-// and its neighbours a little, like a dock. If a Plasma update changes the panel's structure,
+// An invisible widget: it watches the mouse over its panel and lifts the app icon under it, like a dock. If a Plasma update changes the panel's structure,
 // no icons are found and the panel simply behaves as usual.
 //
 // It also keeps the icon positions that the window manager knows up to date. Plasma's taskbar does not
@@ -54,7 +53,11 @@ PlasmoidItem {
                 middle.launcher = child;
             }
             if (plugins.includes(name)) {
-                findIcons(child, found);
+                const icons = [];
+                findIcons(child, icons);
+                for (const i of icons) {
+                    found.push({target: i.target, icon: i.icon, applet: child});
+                }
                 continue;
             }
             if (name === "org.kde.plasma.networkmanagement") {
@@ -100,21 +103,17 @@ PlasmoidItem {
         }
     }
 
-    function update(): void {
-        for (const l of lifts) {
-            if (!l.target) {
-                continue;
+    // The part of a widget that knows whether the mouse is on it. The panel as a whole loses the mouse while a tooltip is shown.
+    function sensorOf(item: Item): Item {
+        const items = [item];
+        while (items.length) {
+            const next = items.shift();
+            if (next.containsMouse !== undefined) {
+                return next;
             }
-            if (!hover.hovered) {
-                l.amount = 0;
-                continue;
-            }
-            const base = l.target.parent;
-            const center = base.mapToItem(surface, l.target.x + l.target.width / 2, l.target.y + l.target.height / 2);
-            const distance = vertical ? Math.abs(hover.point.position.y - center.y) : Math.abs(hover.point.position.x - center.x);
-            const reach = (vertical ? surface.width : surface.height) * 1.3;
-            l.amount = distance < reach ? (1 + Math.cos(Math.PI * distance / reach)) / 2 : 0;
+            items.push(...next.children);
         }
+        return null;
     }
 
     RoundPopups {}
@@ -129,6 +128,8 @@ PlasmoidItem {
     readonly property bool appColors: Plasmoid.configuration.appColors
     readonly property bool wheelOpacity: Plasmoid.configuration.wheelOpacity
     onAppColorsChanged: if (appColors) apps.item?.run("colors")
+    readonly property bool lockScreen: Plasmoid.configuration.lockScreen
+    onLockScreenChanged: apps.item?.run(lockScreen ? "lock-on" : "lock-off")
     readonly property bool smoothAnimations: Plasmoid.configuration.smoothAnimations
     onWheelOpacityChanged: apps.item?.run(wheelOpacity ? "wheel-on" : "wheel-off")
     onSmoothAnimationsChanged: apps.item?.run(smoothAnimations ? "smooth-on" : "smooth-off")
@@ -145,6 +146,9 @@ PlasmoidItem {
         onTriggered: {
             if (root.appColors && known !== String(colors.window)) {
                 apps.item?.run(known === "" ? "colors" : "follow");
+            }
+            if (root.lockScreen && known !== String(colors.window)) {
+                apps.item?.run("lock-on");
             }
             if (root.smoothAnimations && known === "") {
                 apps.item?.run("smooth-on");
@@ -174,20 +178,6 @@ PlasmoidItem {
             if (hovered) {
                 root.rescan();
             }
-            root.update();
-        }
-    }
-
-    // Follow the mouse once per drawn frame. A fast mouse reports far more often than that.
-    // Watch the position, not the handler's point: Qt reports a resting mouse again after every frame, and that would never end.
-    readonly property point mouse: hover.point.position
-    property bool moved: false
-    onMouseChanged: moved = true
-    FrameAnimation {
-        running: root.moved && hover.hovered
-        onTriggered: {
-            root.moved = false;
-            root.update();
         }
     }
 
@@ -199,7 +189,6 @@ PlasmoidItem {
         onTriggered: {
             root.rescan();
             root.publishPositions();
-            root.update();
             if ((!root.taskList || !network.applet) && tries++ < 20) {
                 restart();   // the panel is still loading
             }
@@ -227,17 +216,19 @@ PlasmoidItem {
 
             required property Item target
             required property Item icon
+            required property Item applet
             readonly property Item task: root.taskOf(target)
+            readonly property Item sensor: root.sensorOf(task ?? applet)
             property Item count: null
             readonly property Connections moves: Connections {
                 target: liftObject.task
                 function onXChanged(): void { settle.restart(); }
                 function onYChanged(): void { settle.restart(); }
             }
-            property real amount: 0
+            property real amount: sensor?.containsMouse ? 1 : 0      // grows exactly where a click reaches the icon
             Behavior on amount {
                 NumberAnimation {
-                    duration: Kirigami.Units.shortDuration
+                    duration: Kirigami.Units.longDuration * 0.75
                     easing.type: Easing.OutCubic
                 }
             }
