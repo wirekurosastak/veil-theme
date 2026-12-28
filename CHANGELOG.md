@@ -1,5 +1,8 @@
 # Changes
 
+## Dock Hover Effect 1.6.1
+- The transparency setting leaves the blur of Konsole alone: it starts as dark as before, and gets clear as you scroll.
+
 ## Dock Hover Effect 1.6
 - New setting, off by default: scroll on a title bar to change the transparency of the window.
 - The panel no longer keeps redrawing itself while the mouse rests on it.

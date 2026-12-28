@@ -56,10 +56,5 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18nc("@label", "Transparency:")
             text: i18nc("@option:check", "Scroll on a title bar to change it, for any window")
         }
-        QtControls.Label {
-            text: i18nc("@info", "New Konsole windows then show what is behind them without blur.")
-            font: Kirigami.Theme.smallFont
-            opacity: 0.75
-        }
     }
 }
