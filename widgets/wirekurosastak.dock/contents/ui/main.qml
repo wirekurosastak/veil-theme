@@ -34,7 +34,7 @@ PlasmoidItem {
 
     function findIcons(item: Item, found: var): void {
         for (const child of item.children) {
-            if (!child.visible) {
+            if (!child.visible || child.indicatorScale !== undefined) {     // the small speaker is not an app icon
                 continue;
             }
             if (child.roundToIconSize !== undefined && child.source !== undefined && Math.min(child.width, child.height) >= 20) {
@@ -228,11 +228,16 @@ PlasmoidItem {
                 const picture = [...(badge?.children ?? [])].find(c => c.sourceItem === icon && c.sourceRect !== undefined);
                 if (picture) {
                     picture.sourceRect = Qt.binding(() => {
-                        const m = icon?.anchors.margins ?? 0;
-                        return m > 0 ? Qt.rect(-m, -m, icon.width + 2 * m, icon.height + 2 * m) : Qt.rect(0, 0, 0, 0);
+                        const w = (target?.width ?? 0) / (icon?.scale ?? 1), h = (target?.height ?? 0) / (icon?.scale ?? 1);
+                        return icon ? Qt.rect((icon.width - w) / 2, (icon.height - h) / 2, w, h) : Qt.rect(0, 0, 0, 0);
                     });
                 }
             }
+            // The speaker of an app that plays sound. It goes together with Plasma's own.
+            readonly property Item speaker: applet.plasmoid?.pluginName === "org.kde.plasma.icontasks" ? task?.audioStreamIcon ?? null : null
+            onSpeakerChanged: if (ready) addSpeaker()
+            property bool ready: false      // the handler also runs while this object is still being made
+            property Item speakerBadge: null
             readonly property Connections moves: Connections {
                 target: liftObject.task
                 function onXChanged(): void { settle.restart(); }
@@ -245,6 +250,31 @@ PlasmoidItem {
                     easing.type: Easing.OutCubic
                 }
             }
+            // A picture that is only stretched gets blurry. While the icon is large it is drawn in that size, and made smaller on the way there.
+            readonly property bool large: amount > 0 && root.zoom > 0
+            readonly property bool fills: icon?.anchors.fill === target
+            property real growth: root.zoom     // in whole pixels, so that the large picture fits exactly
+            onLargeChanged: {
+                if (!fills || !icon || !target) {
+                    return;
+                }
+                if (large && icon.paintedWidth > 0) {
+                    const small = Math.min(icon.paintedWidth, icon.paintedHeight);
+                    const size = small + 2 * Math.round(small * root.zoom / 2);
+                    icon.roundToIconSize = false;
+                    icon.anchors.margins = (Math.min(target.width, target.height) - size) / 2;
+                    icon.scale = small / size;
+                    growth = size / small - 1;
+                } else {
+                    rest();
+                }
+            }
+            function rest(): void {
+                icon.scale = 1;
+                icon.roundToIconSize = !task;
+                // Plasma only draws icons in fixed sizes, 32 and then 48. Let those of apps follow the size of the panel.
+                icon.anchors.margins = task ? Qt.binding(() => Math.round(Math.min(target?.width ?? 0, target?.height ?? 0) * 0.1)) : 0;
+            }
             readonly property Translate shift: Translate {
                 x: Plasmoid.location === PlasmaCore.Types.LeftEdge ? root.lift * liftObject.amount
                     : Plasmoid.location === PlasmaCore.Types.RightEdge ? -root.lift * liftObject.amount : 0
@@ -254,27 +284,41 @@ PlasmoidItem {
 
             onAmountChanged: {
                 if (target) {
-                    target.scale = 1 + root.zoom * amount;
+                    target.scale = 1 + growth * amount;
                 }
             }
             Component.onCompleted: {
                 target.transform = [shift];
                 if (task) {
-                    // Plasma only draws icons in fixed sizes, 32 and then 48. Let them follow the size of the panel.
-                    icon.roundToIconSize = false;
-                    icon.anchors.margins = Qt.binding(() => Math.round(Math.min(target?.width ?? 0, target?.height ?? 0) * 0.1));
+                    rest();
                     icon.active = false;    // growing is enough: Plasma would also turn it pale under the mouse
                     count = countComponent.createObject(target, {icon: icon, task: task, enabled: Qt.binding(() => Plasmoid.configuration.windowCount)});
                     line = lineComponent.createObject(task, {icon: icon, task: task});
+                }
+                ready = true;
+                addSpeaker();
+            }
+
+            function addSpeaker(): void {
+                if (speakerBadge && speakerBadge.speaker !== speaker) {
+                    speakerBadge.release();
+                    speakerBadge = null;
+                }
+                if (speaker && !speakerBadge) {
+                    speakerBadge = speakerComponent.createObject(target, {icon: icon, speaker: speaker, task: task});
                 }
             }
 
             function release(): void {
                 count?.destroy();
-                line?.destroy();
-                if (icon && task) {
+                line?.release();
+                speakerBadge?.release();
+                if (icon && fills) {
+                    icon.scale = 1;
                     icon.roundToIconSize = true;
                     icon.anchors.margins = 0;
+                }
+                if (icon && task) {
                     icon.active = Qt.binding(() => task.highlighted);
                 }
                 if (target) {
@@ -294,6 +338,11 @@ PlasmoidItem {
     Component {
         id: lineComponent
         ProgressLine {}
+    }
+
+    Component {
+        id: speakerComponent
+        SpeakerBadge {}
     }
 
     Component.onDestruction: {

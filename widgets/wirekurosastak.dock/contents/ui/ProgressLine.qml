@@ -19,13 +19,20 @@ Item {
 
     visible: box !== null && (task.smartLauncherItem?.progressVisible ?? false)
     z: 1
-    width: Math.round(Math.max(icon.paintedWidth, 16) * 1.1)
+    width: Math.round(Math.max(Math.round(icon.paintedWidth * icon.scale), 16) * 1.1)
     height: 4
     x: Math.round((parent.width - width) / 2)
     y: Plasmoid.location === PlasmaCore.Types.TopEdge ? 2 : parent.height - height - 2
 
     Component.onCompleted: if (box) box.opacity = 0
-    Component.onDestruction: if (box) box.opacity = 1
+
+    // Right away and not on destruction: that comes later, when a new one may have taken over
+    function release(): void {
+        if (box) {
+            box.opacity = 1;
+        }
+        destroy();
+    }
 
     Rectangle {     // solid, so that the line of the running app does not show through
         anchors.fill: parent

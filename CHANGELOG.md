@@ -1,5 +1,9 @@
 # Changes
 
+## Dock Hover Effect 1.10.3
+- The icon under the mouse is drawn in its larger size, so it stays sharp. Before, the small picture was stretched.
+- A clear, bolder speaker on apps that play sound. It is a twin of the number of windows: same size, same ground, right above it. Click it to mute, as before.
+
 ## 2.4.1
 - The progress on an app icon, for example while files are copied, grows evenly. Before, its round ends slid over each other below about 60%.
 - An icon keeps its size when a badge appears on it (Dock Hover Effect 1.10.2).
