@@ -12,6 +12,7 @@ KCM.SimpleKCM {
     property alias cfg_zoom: zoomSlider.value
     property alias cfg_windowCount: countCheckBox.checked
     property alias cfg_quietNetwork: networkCheckBox.checked
+    property alias cfg_middleMenu: menuCheckBox.checked
     property alias cfg_appColors: colorsCheckBox.checked
     property alias cfg_wheelOpacity: wheelCheckBox.checked
 
@@ -37,6 +38,12 @@ KCM.SimpleKCM {
             id: countCheckBox
             Kirigami.FormData.label: i18nc("@label", "Apps:")
             text: i18nc("@option:check", "Show the number of open windows, from two up")
+        }
+
+        QtControls.CheckBox {
+            id: menuCheckBox
+            Kirigami.FormData.label: i18nc("@label", "Start menu:")
+            text: i18nc("@option:check", "Open it over the middle of the panel")
         }
 
         QtControls.CheckBox {

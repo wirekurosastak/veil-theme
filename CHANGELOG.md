@@ -1,5 +1,9 @@
 # Changes
 
+## 2.4
+- Clearer glass on the panel, the menu, popups, tooltips and desktop widgets. Text over a white window has less contrast than before (2.8 instead of 4.6).
+- The start menu opens over the middle of the panel, also when the panel gets long (Dock Hover Effect 1.7).
+
 ## Dock Hover Effect 1.6.1
 - The transparency setting leaves the blur of Konsole alone: it starts as dark as before, and gets clear as you scroll.
 

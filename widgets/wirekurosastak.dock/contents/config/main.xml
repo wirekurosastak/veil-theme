@@ -18,6 +18,10 @@
             <label>Show the network icon only on Wi-Fi or without internet.</label>
             <default>true</default>
         </entry>
+        <entry name="middleMenu" type="Bool">
+            <label>Open the start menu over the middle of the panel. The Veil global theme turns this on.</label>
+            <default>false</default>
+        </entry>
         <entry name="appColors" type="Bool">
             <label>Give Konsole, KWrite and Kate the colors of Veil. The Veil global theme turns this on.</label>
             <default>false</default>

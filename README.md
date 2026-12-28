@@ -1,10 +1,10 @@
 # Veil
 
-A dark global theme for Plasma 6.8: familiar Breeze, refined. Dark glass, slate blue neutrals, one quiet accent.
+A dark global theme for Plasma 6.8: familiar Breeze, refined. Clear glass, slate blue neutrals, one quiet accent.
 
 ![Veil](store/pictures/1-menu.png)
 
-- **Glass you can read.** One strength for the panel, the menu and every popup. Normal text keeps 4.5:1 contrast even with a white window right behind it.
+- **Clear glass.** One strength for the panel, the menu and every popup: your wallpaper and windows shine through, softly blurred.
 - **Everything matches.** Desktop widgets, notifications, lock screen, KWrite, Kate and Konsole follow the same colors. (KWrite and Kate are KDE's text editors.)
 - **Yours to change.** The style follows your color scheme and accent color, light ones too, and works on every screen edge.
 

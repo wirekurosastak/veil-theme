@@ -10,6 +10,7 @@ panels().forEach(function (panel) {
         var dock = panel.addWidget("wirekurosastak.dock");
         dock.currentConfigGroup = ["General"];
         dock.writeConfig("appColors", true);    // Konsole, KWrite and Kate too
+        dock.writeConfig("middleMenu", true);
     }
     panel.widgets("org.kde.plasma.systemtray").forEach(setUpTray);
 });

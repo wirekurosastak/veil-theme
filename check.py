@@ -82,11 +82,11 @@ rgb = colors.h
 TEXT, BASE, ACCENT = colors.FG['ForegroundNormal'], colors.BG['Window'][0], colors.FG['DecorationFocus']
 unreadable = []
 for place, tint, sheen in (('top', glass.TINT[0], glass.SHEEN[0]), ('header', glass.TINT[0], glass.SHEEN[1]), ('bottom', glass.TINT[1], glass.SHEEN[3])):
-    behind = glass.composite((255, 255, 255), tint, sheen, rgb(BASE), rgb(ACCENT))
+    behind = glass.composite((128, 128, 128), tint, sheen, rgb(BASE), rgb(ACCENT))
     contrast = colors.ratio(TEXT, ''.join(f'{round(v):02x}' for v in behind))
     if contrast < 4.5:
         unreadable.append(f'{place} {contrast:.1f}')
-check('text on the glass is readable (4.5:1) over a white window', unreadable)
+check('text on the glass is readable (4.5:1) over a medium gray window', unreadable)
 check('text colors have 4.5:1 contrast on app backgrounds',
       [(g, k) for g, (b, _) in colors.BG.items() if g != 'Selection' for k, v in colors.FG.items() if k.startswith('Foreground') and colors.ratio(v, b) < 4.5])
 check('terminal colors have 4.5:1 contrast', [i for i, (n, b) in enumerate(terminal.C) if i and colors.ratio(n, terminal.BG) < 4.5])

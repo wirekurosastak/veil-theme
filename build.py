@@ -5,7 +5,7 @@ import glob, json, os, shutil
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import clock, colors, controls, editor, frames, glass, icons, panelshape, terminal
 
-VERSION = '2.3'
+VERSION = '2.4'
 ID = 'veil'
 WIDGET = 'wirekurosastak.dock'
 DIST = 'dist/'
@@ -65,7 +65,7 @@ def plasma_style():
     controls.build(STYLE + 'widgets/')
     clock.build(STYLE + 'widgets/clock.svgz')
     shutil.copy('plasmarc', STYLE)
-    metadata(STYLE, {'Description': 'Breeze, seen through dark glass', 'Authors': [AUTHOR, BREEZE], 'License': 'LGPL-2.1-or-later', 'Version': VERSION, 'EnabledByDefault': True}, **{'X-Plasma-API': '5.0', 'KPackageStructure': 'Plasma/Theme'})
+    metadata(STYLE, {'Description': 'Breeze, seen through clear glass', 'Authors': [AUTHOR, BREEZE], 'License': 'LGPL-2.1-or-later', 'Version': VERSION, 'EnabledByDefault': True}, **{'X-Plasma-API': '5.0', 'KPackageStructure': 'Plasma/Theme'})
 
 
 def widget():
@@ -94,7 +94,7 @@ def global_theme():
     extra = {'KPackageStructure': 'Plasma/LookAndFeel'}
     if needed := dependencies():
         extra['X-KPackage-Dependencies'] = needed
-    metadata(GLOBAL, {'Description': 'Familiar Plasma, refined: dark glass, slate blue, one quiet accent', 'Authors': [AUTHOR], 'License': 'GPL-3.0-or-later', 'Version': VERSION}, **extra)
+    metadata(GLOBAL, {'Description': 'Familiar Plasma, refined: clear glass, slate blue, one quiet accent', 'Authors': [AUTHOR], 'License': 'GPL-3.0-or-later', 'Version': VERSION}, **extra)
 
 
 if __name__ == '__main__':

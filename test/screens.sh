@@ -14,7 +14,7 @@ desktop() {     # the menu, the calendar, volume and notifications over the plai
     lab desk input at 960 300; menu desk; sleep 1.2; shot desk 1-menu
     lab desk input key 1 wait 350 move 1120 1050 click wait 1100; shot desk calendar; lab desk input key 1 wait 400
     lab desk run pactl set-sink-volume speakers 62%
-    lab desk input move 1006 1050 click wait 700 move 960 420 wait 600; shot desk volume; lab desk input key 1 wait 400 move 960 300
+    sleep 2.5; lab desk input move 1025 1050 click wait 900 move 960 420 wait 600; shot desk volume; lab desk input key 1 wait 400 move 960 300
     lab desk open timeout 12 notify-send -a Discover -i plasmadiscover -A a=Install -A b=Later "Updates available" "4 updates are ready to install."
     lab desk open timeout 12 notify-send -a Dolphin -i org.kde.dolphin "Copying finished" "12 files were copied to Documents."; sleep 1.6; shot desk notifications
     lab desk stop

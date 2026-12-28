@@ -25,15 +25,15 @@ Categories are named as Plasma's own download dialogs list them; the site calls 
 ## Texts
 
 ### Veil (global theme)
-Pictures: 1-menu, 2-apps, 3-widgets, 4-lockscreen, white-menu
+Pictures: 1-menu, 2-apps, 3-widgets, 4-lockscreen, notifications
 
-> Familiar Plasma, refined: dark glass, slate blue, one quiet accent.
+> Familiar Plasma, refined: clear glass, slate blue, one quiet accent.
 >
-> - Glass you can read: text keeps its contrast even with a white window right behind it
+> - Clear, softly blurred glass that lets your wallpaper and windows shine through
 > - Popups, desktop widgets, notifications and the lock screen all match
 > - Follows your accent color, and works on every screen edge
 > - Konsole, KWrite and Kate get matching colors
-> - A calm floating panel. Tick "Desktop and window layout" while applying to get it, and the colors for Konsole, KWrite and Kate
+> - A calm floating panel, with the start menu in the middle. Tick "Desktop and window layout" while applying to get it, and the wallpaper and the colors for Konsole, KWrite and Kate
 >
 > Made for Plasma 6.8.
 >
@@ -44,7 +44,7 @@ Tags: dark, glass, blur, slate, blue, minimal, plasma6, breeze
 ### Veil Plasma Style
 Pictures: 1-menu, calendar, volume, notifications, 3-widgets
 
-> Breeze, seen through dark glass. Soft edges, readable text over any window, popup headers, a matching analog clock. Uses your color scheme and accent color, dark or light. Part of the Veil global theme.
+> Breeze, seen through clear glass. Soft edges, popup headers, a matching analog clock. Uses your color scheme and accent color, dark or light. Part of the Veil global theme.
 
 ### Veil Color Scheme
 Pictures: 2-apps
@@ -64,4 +64,4 @@ Pictures: the wallpaper itself
 ### Dock Hover Effect
 Pictures: 2-apps
 
-> The app icons of your panel grow a little under the mouse, like in a dock, a small number shows how many windows an app has, and the minimize animation always flies to the right icon. It can also hide the network icon while a cable works: it comes back on Wi-Fi or without internet. Add it to your panel. It is invisible, right-click it in edit mode for the settings. With the Veil global theme it also adds the Veil colors to Konsole, KWrite and Kate; without it, that is off. Files that are already there are kept. Optional: scroll on a title bar to change the transparency of the window.
+> The app icons of your panel grow a little under the mouse, like in a dock, a small number shows how many windows an app has, and the minimize animation always flies to the right icon. It can also hide the network icon while a cable works: it comes back on Wi-Fi or without internet. Add it to your panel. It is invisible, right-click it in edit mode for the settings. With the Veil global theme it also adds the Veil colors to Konsole, KWrite and Kate; without it, that is off. Files that are already there are kept. Optional: scroll on a title bar to change the transparency of the window, and open the start menu over the middle of the panel.

@@ -17,7 +17,7 @@ import org.kde.kirigami as Kirigami
 // minimize animation (such as Magic Lamp) flies to the wrong icon.
 //
 // And it shows how many windows an app has, see WindowCount.qml, and looks after the network icon
-// in the system tray, see NetworkIcon.qml. RoundPopups.qml keeps popups round. Apps.qml is for Konsole, Kate and the title bars.
+// in the system tray, see NetworkIcon.qml. RoundPopups.qml keeps popups round, MiddleMenu.qml the start menu in the middle. Apps.qml is for Konsole, Kate and the title bars.
 PlasmoidItem {
     id: root
 
@@ -50,6 +50,9 @@ PlasmoidItem {
     function findApplets(item: Item, found: var): void {
         for (const child of item.children) {
             const name = child.plasmoid?.pluginName ?? "";
+            if (name === "org.kde.plasma.kickoff") {
+                middle.launcher = child;
+            }
             if (plugins.includes(name)) {
                 findIcons(child, found);
                 continue;
@@ -115,6 +118,12 @@ PlasmoidItem {
     }
 
     RoundPopups {}
+
+    MiddleMenu {
+        id: middle
+        parent: root.surface ?? root
+        active: Plasmoid.configuration.middleMenu
+    }
 
     // At start only the colors are looked after, in case they are missing. The wheel is set when its box is ticked or cleared.
     readonly property bool appColors: Plasmoid.configuration.appColors
@@ -252,6 +261,7 @@ PlasmoidItem {
 
     Component.onDestruction: {
         network.enabled = false;
+        middle.active = false;
         for (const l of lifts) {
             l.release();
         }

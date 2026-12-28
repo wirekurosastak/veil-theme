@@ -1,7 +1,8 @@
 """The glass of the panel, the popups and the tooltips. One recipe everywhere, drawn over Breeze's frame structure.
 
-The tint is the lightest one that keeps text readable (4.5:1) when a white window is right behind the glass;
-KWin only blurs what is behind, it does not darken it. check.py measures this with the numbers below.
+The tint is a matter of taste: clear glass was preferred to the darker one of 2.3 (.78, .72), which kept 4.5:1 text contrast
+even over a white window. This one keeps it up to a medium gray, over white it is 2.8:1. KWin only blurs what is behind,
+it does not darken it. check.py measures this with the numbers below.
 """
 import gzip
 import xml.etree.ElementTree as ET
@@ -12,7 +13,7 @@ NS = f'{{{SVG}}}'
 CURVE = .5523                      # a quarter circle drawn as a Bezier curve
 
 # Every value goes from the top of the surface to the bottom.
-TINT = (.78, .72)                  # background colour over the blur
+TINT = (.58, .52)                  # background colour over the blur
 TINT_PLAIN = (.92, .90)            # the same when the compositor cannot blur
 TINT_SOLID = (1, 1)
 WASH = .10                         # a thin layer of the accent colour: slate blue instead of black
