@@ -5,7 +5,7 @@ import glob, json, os, shutil
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import clock, colors, controls, editor, frames, glass, icons, panelshape, terminal
 
-VERSION = '2.4'
+VERSION = '2.4.1'
 ID = 'veil'
 WIDGET = 'wirekurosastak.dock'
 DIST = 'dist/'

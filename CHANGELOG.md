@@ -1,5 +1,10 @@
 # Changes
 
+## 2.4.1
+- The progress on an app icon, for example while files are copied, grows evenly. Before, its round ends slid over each other below about 60%.
+- An icon keeps its size when a badge appears on it (Dock Hover Effect 1.10.2).
+- With the dock widget the progress is a small round bar in the place of the line under the icon, instead of a box behind it.
+
 ## Dock Hover Effect 1.10.1
 - Same as 1.10. The store gave some people the files of 1.9 under the name 1.10, and this brings them the right ones.
 

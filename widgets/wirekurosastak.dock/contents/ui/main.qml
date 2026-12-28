@@ -220,6 +220,19 @@ PlasmoidItem {
             readonly property Item task: root.taskOf(target)
             readonly property Item sensor: root.sensorOf(task ?? applet)
             property Item count: null
+            property Item line: null
+            // With a badge, for example while files are copied, Plasma draws a picture of the icon over the whole box.
+            // Take the picture with the margins around it, or the icon jumps to a larger size.
+            readonly property Item badge: task ? icon?.parent?.item ?? null : null
+            onBadgeChanged: {
+                const picture = [...(badge?.children ?? [])].find(c => c.sourceItem === icon && c.sourceRect !== undefined);
+                if (picture) {
+                    picture.sourceRect = Qt.binding(() => {
+                        const m = icon?.anchors.margins ?? 0;
+                        return m > 0 ? Qt.rect(-m, -m, icon.width + 2 * m, icon.height + 2 * m) : Qt.rect(0, 0, 0, 0);
+                    });
+                }
+            }
             readonly property Connections moves: Connections {
                 target: liftObject.task
                 function onXChanged(): void { settle.restart(); }
@@ -252,11 +265,13 @@ PlasmoidItem {
                     icon.anchors.margins = Qt.binding(() => Math.round(Math.min(target?.width ?? 0, target?.height ?? 0) * 0.1));
                     icon.active = false;    // growing is enough: Plasma would also turn it pale under the mouse
                     count = countComponent.createObject(target, {icon: icon, task: task, enabled: Qt.binding(() => Plasmoid.configuration.windowCount)});
+                    line = lineComponent.createObject(task, {icon: icon, task: task});
                 }
             }
 
             function release(): void {
                 count?.destroy();
+                line?.destroy();
                 if (icon && task) {
                     icon.roundToIconSize = true;
                     icon.anchors.margins = 0;
@@ -274,6 +289,11 @@ PlasmoidItem {
     Component {
         id: countComponent
         WindowCount {}
+    }
+
+    Component {
+        id: lineComponent
+        ProgressLine {}
     }
 
     Component.onDestruction: {

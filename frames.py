@@ -187,7 +187,8 @@ def taskbar():
         task('launcher-hover')
         task('attention', 15, fill=[(WARNING, .24)], border=(WARNING, .38), line=(WARNING, 1))
         task('attention-hover', 15, fill=[(WARNING, .32)], border=(WARNING, .45), line=(WARNING, 1))
-        task('progress', 15, fill=[(ACCENT, .30)])
+        # Plasma makes this one as narrow as the progress, so its corners must be small: wide ones slide over each other
+        s.frame(place + 'progress', corner=(3, 6), inset=(0, 3), radius=3, margins=(4, 3, 4, 3), fill=[(ACCENT, .30)])
     # several windows: nothing here, the dock widget writes their number on the icon
     for name in ('bottom', 'top', 'left', 'right'):
         s.tile('group-expander-' + name, 4, 4, '')
