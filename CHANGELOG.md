@@ -1,5 +1,9 @@
 # Changes
 
+## Dock Hover Effect 1.11
+- Notifications appear in the middle of the screen. Plasma puts them at the right end of the panel, which looks off under a short panel. A place you chose yourself is kept.
+- The number of notifications moved to the left corner of the icon and is filled with the accent color. Before, it sat right above the number of windows and looked the same, and covered it while the app played sound.
+
 ## Dock Hover Effect 1.10.3
 - The icon under the mouse is drawn in its larger size, so it stays sharp. Before, the small picture was stretched.
 - A clear, bolder speaker on apps that play sound. It is a twin of the number of windows: same size, same ground, right above it. Click it to mute, as before.

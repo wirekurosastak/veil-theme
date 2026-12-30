@@ -15,7 +15,7 @@ import org.kde.kirigami as Kirigami
 // always report them again after the icons shift, for example when a pinned app opens, and then the
 // minimize animation (such as Magic Lamp) flies to the wrong icon.
 //
-// And it shows how many windows an app has, see WindowCount.qml, and looks after the network icon
+// And it shows how many windows and notifications an app has, see WindowCount.qml and UnreadCount.qml, and looks after the network icon
 // in the system tray, see NetworkIcon.qml. RoundPopups.qml keeps popups round, MiddleMenu.qml the start menu in the middle. Apps.qml is for Konsole, Kate and the title bars.
 PlasmoidItem {
     id: root
@@ -131,6 +131,11 @@ PlasmoidItem {
     readonly property bool lockScreen: Plasmoid.configuration.lockScreen
     onLockScreenChanged: apps.item?.run(lockScreen ? "lock-on" : "lock-off")
     readonly property bool smoothAnimations: Plasmoid.configuration.smoothAnimations
+    // Plasma puts notifications at the right end of the panel. Under a short one in the middle that looks like a mistake.
+    readonly property bool middleNotices: Plasmoid.configuration.middleNotices
+    readonly property string noticePlace: Plasmoid.location === PlasmaCore.Types.TopEdge ? "TopCenter" : "BottomCenter"
+    onMiddleNoticesChanged: apps.item?.run(middleNotices ? "notices-on " + noticePlace : "notices-off")
+    onNoticePlaceChanged: if (middleNotices) apps.item?.run("notices-move " + noticePlace)
     onWheelOpacityChanged: apps.item?.run(wheelOpacity ? "wheel-on" : "wheel-off")
     onSmoothAnimationsChanged: apps.item?.run(smoothAnimations ? "smooth-on" : "smooth-off")
     // A new color scheme means a new theme. It arrives in steps, so wait for the last one.
@@ -157,6 +162,10 @@ PlasmoidItem {
                 apps.item?.run("wheel-first");
             }
             Plasmoid.configuration.wheelSet = true;
+            if (root.middleNotices && !Plasmoid.configuration.noticesSet) {
+                apps.item?.run("notices-first " + root.noticePlace);
+            }
+            Plasmoid.configuration.noticesSet = true;
             known = String(colors.window);
         }
         property string known: ""
@@ -220,17 +229,17 @@ PlasmoidItem {
             readonly property Item task: root.taskOf(target)
             readonly property Item sensor: root.sensorOf(task ?? applet)
             property Item count: null
+            property Item unread: null
             property Item line: null
-            // With a badge, for example while files are copied, Plasma draws a picture of the icon over the whole box.
-            // Take the picture with the margins around it, or the icon jumps to a larger size.
-            readonly property Item badge: task ? icon?.parent?.item ?? null : null
-            onBadgeChanged: {
-                const picture = [...(badge?.children ?? [])].find(c => c.sourceItem === icon && c.sourceRect !== undefined);
+            // For the number of notifications Plasma draws a picture of the icon with a hole in it, and the number in the hole.
+            // UnreadCount.qml shows the number instead: hide all of that, and bring the icon itself back.
+            readonly property Item plainUnread: task ? icon?.parent?.item ?? null : null
+            onPlainUnreadChanged: showPlainUnread(false)
+            function showPlainUnread(shown: bool): void {
+                const picture = [...(plainUnread?.children ?? [])].find(c => c.sourceItem === icon && c.hideSource !== undefined);
                 if (picture) {
-                    picture.sourceRect = Qt.binding(() => {
-                        const w = (target?.width ?? 0) / (icon?.scale ?? 1), h = (target?.height ?? 0) / (icon?.scale ?? 1);
-                        return icon ? Qt.rect((icon.width - w) / 2, (icon.height - h) / 2, w, h) : Qt.rect(0, 0, 0, 0);
-                    });
+                    picture.hideSource = shown && root.GraphicsInfo.api !== GraphicsInfo.Software;
+                    plainUnread.visible = shown;
                 }
             }
             // The speaker of an app that plays sound. It goes together with Plasma's own.
@@ -293,6 +302,7 @@ PlasmoidItem {
                     rest();
                     icon.active = false;    // growing is enough: Plasma would also turn it pale under the mouse
                     count = countComponent.createObject(target, {icon: icon, task: task, enabled: Qt.binding(() => Plasmoid.configuration.windowCount)});
+                    unread = unreadComponent.createObject(target, {icon: icon, task: task});
                     line = lineComponent.createObject(task, {icon: icon, task: task});
                 }
                 ready = true;
@@ -311,6 +321,8 @@ PlasmoidItem {
 
             function release(): void {
                 count?.destroy();
+                unread?.destroy();
+                showPlainUnread(true);
                 line?.release();
                 speakerBadge?.release();
                 if (icon && fills) {
@@ -333,6 +345,11 @@ PlasmoidItem {
     Component {
         id: countComponent
         WindowCount {}
+    }
+
+    Component {
+        id: unreadComponent
+        UnreadCount {}
     }
 
     Component {

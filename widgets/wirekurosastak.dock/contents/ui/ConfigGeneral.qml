@@ -11,6 +11,7 @@ import org.kde.kirigami as Kirigami
 KCM.SimpleKCM {
     property alias cfg_zoom: zoomSlider.value
     property alias cfg_windowCount: countCheckBox.checked
+    property alias cfg_middleNotices: noticesCheckBox.checked
     property alias cfg_quietNetwork: networkCheckBox.checked
     property alias cfg_middleMenu: menuCheckBox.checked
     property alias cfg_appColors: colorsCheckBox.checked
@@ -46,6 +47,12 @@ KCM.SimpleKCM {
             id: menuCheckBox
             Kirigami.FormData.label: i18nc("@label", "Start menu:")
             text: i18nc("@option:check", "Open it over the middle of the panel")
+        }
+
+        QtControls.CheckBox {
+            id: noticesCheckBox
+            Kirigami.FormData.label: i18nc("@label", "Notifications:")
+            text: i18nc("@option:check", "Show them in the middle of the screen")
         }
 
         QtControls.CheckBox {

@@ -13,7 +13,6 @@ Badge {
 
     required property Item speaker  // Plasma's own
     required property Item task     // the taskbar button it belongs to
-    readonly property color ink: Kirigami.Theme.textColor
     property var plain: []
 
     above: true

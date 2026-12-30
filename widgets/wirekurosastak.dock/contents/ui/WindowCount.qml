@@ -20,7 +20,7 @@ Badge {
         id: number
         anchors.centerIn: parent
         text: Math.min(root.count, 99)
-        color: Kirigami.Theme.textColor
+        color: root.ink
         font.family: Kirigami.Theme.defaultFont.family
         font.pixelSize: Math.round(root.height * 0.77)
         font.weight: Font.DemiBold

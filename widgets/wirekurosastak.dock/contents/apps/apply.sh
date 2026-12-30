@@ -7,6 +7,10 @@
 #   wheel-first the same as wheel-on, unless the wheel already does something else
 #   wheel-on    the mouse wheel on a title bar changes the transparency of the window
 #   wheel-off   takes that back
+#   notices-first PLACE  the same as notices-on, unless you chose a place yourself
+#   notices-on PLACE     notifications appear in the middle of the screen: PLACE is BottomCenter or TopCenter
+#   notices-move PLACE   the panel moved to another edge: they follow, if they are in the middle
+#   notices-off takes that back: they appear at the end of the panel
 #   lock-on     the lock screen shows the wallpaper of the Veil theme in use. A picture of your own is kept
 #   lock-off    takes that back
 #   smooth-on   from the next login, animations use the refresh rate of the monitor they are on. Qt uses the one of the first monitor
@@ -62,6 +66,16 @@ wheel() {
     dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure
 }
 
+notices() {
+    now=$(kreadconfig6 --file plasmanotifyrc --group Notifications --key PopupPosition)
+    case $1:$now in
+        on:*|first:|move:TopCenter|move:BottomCenter) set -- "$2" ;;
+        off:TopCenter|off:BottomCenter) set -- --delete '' ;;
+        *) return ;;
+    esac
+    kwriteconfig6 --notify --file plasmanotifyrc --group Notifications --key PopupPosition "$@"
+}
+
 # The global theme cannot set this, and distributions such as Fedora put their own picture there.
 lock() {
     file=${XDG_CONFIG_HOME:-$HOME/.config}/kscreenlockerrc
@@ -92,6 +106,7 @@ case $1 in
     wheel-first) [ -z "$(wheel_action)" ] && wheel 'Change Opacity' ;;
     wheel-on) wheel 'Change Opacity' ;;
     wheel-off) [ "$(wheel_action)" = 'Change Opacity' ] && wheel --delete '' ;;
+    notices-*) notices "${1#notices-}" "$2" ;;
     lock-on) lock on ;;
     lock-off) lock off ;;
     smooth-on) smooth ;;

@@ -38,6 +38,14 @@
             <label>Animations use the refresh rate of the monitor they are on, from the next login.</label>
             <default>true</default>
         </entry>
+        <entry name="middleNotices" type="Bool">
+            <label>Show notifications in the middle of the screen, not at the end of the panel.</label>
+            <default>true</default>
+        </entry>
+        <entry name="noticesSet" type="Bool">
+            <label>Not in the settings window: the place of notifications was set up once. After that only its box changes it.</label>
+            <default>false</default>
+        </entry>
         <entry name="wheelSet" type="Bool">
             <label>Not in the settings window: the wheel was set up once. After that only its box changes it.</label>
             <default>false</default>
