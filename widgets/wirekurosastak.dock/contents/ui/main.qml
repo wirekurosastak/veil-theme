@@ -138,6 +138,8 @@ PlasmoidItem {
     onNoticePlaceChanged: if (middleNotices) apps.item?.run("notices-move " + noticePlace)
     onWheelOpacityChanged: apps.item?.run(wheelOpacity ? "wheel-on" : "wheel-off")
     onSmoothAnimationsChanged: apps.item?.run(smoothAnimations ? "smooth-on" : "smooth-off")
+    readonly property bool glassApps: Plasmoid.configuration.glassApps
+    onGlassAppsChanged: apps.item?.run(glassApps ? "style-on" : "style-off")
     // A new color scheme means a new theme. It arrives in steps, so wait for the last one.
     // (Kirigami's colors stay black in an invisible widget.)
     SystemPalette {
@@ -154,6 +156,9 @@ PlasmoidItem {
             }
             if (root.lockScreen && known !== String(colors.window)) {
                 apps.item?.run("lock-on");
+            }
+            if (root.glassApps && known !== String(colors.window)) {
+                apps.item?.run("style-on");
             }
             if (root.smoothAnimations && known === "") {
                 apps.item?.run("smooth-on");

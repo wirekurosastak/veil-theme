@@ -1,5 +1,10 @@
 # Changes
 
+## Veil 2.5, Dock Hover Effect 1.12
+- Dolphin, KWrite, KCalc, System Settings and other KDE apps are made of glass too: side panels and status bars as clear as the panel, the content darker, so that it stays easy to read. The widget brings this app style, and apps use it from the next login. It can be turned off in the widget's settings.
+- Menus of apps are see-through, unless you chose a strength yourself.
+- Needs a 64-bit Intel or AMD processor and Qt 6.12. Elsewhere apps keep the plain Breeze style. An app style of your own is kept.
+
 ## Dock Hover Effect 1.11.1
 - The icon under the mouse stays sharp while its app starts, and after that too. Before, it was a stretched small picture until the mouse left.
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Builds the Veil theme into dist/ (same layout as ~/.local/share)."""
-import glob, json, os, shutil
+import glob, json, os, shutil, subprocess
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import clock, colors, controls, editor, frames, glass, icons, panelshape, terminal
 
-VERSION = '2.4.1'
+VERSION = '2.5'
 ID = 'veil'
 WIDGET = 'wirekurosastak.dock'
 DIST = 'dist/'
@@ -13,7 +13,7 @@ STYLE, GLOBAL, WALL = f'{DIST}plasma/desktoptheme/{ID}/', f'{DIST}plasma/look-an
 AUTHOR, BREEZE = {'Name': 'wirekurosastak'}, {'Name': 'KDE Visual Design Group'}
 
 DEFAULTS = f'''[kdeglobals][KDE]
-widgetStyle=Breeze
+widgetStyle=Veil
 
 [kdeglobals][General]
 ColorScheme=Veil
@@ -69,8 +69,11 @@ def plasma_style():
 
 
 def widget():
-    """The dock widget also carries the Konsole and Kate colors: a global theme cannot."""
+    """The dock widget also carries the Konsole and Kate colors, and the app style: a global theme cannot."""
     shutil.copytree('widgets/' + WIDGET, f'{DIST}plasma/plasmoids/{WIDGET}')
+    for step in (['-S', 'style', '-B', 'build/style', '-DCMAKE_BUILD_TYPE=Release'], ['--build', 'build/style', '--parallel']):
+        subprocess.run(['cmake', *step], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(['strip', '--strip-unneeded', '-o', f'{DIST}plasma/plasmoids/{WIDGET}/contents/apps/veil.so', 'build/style/plugins/styles/veil.so'], check=True)
     for colours in glob.glob(DIST + 'konsole/*') + glob.glob(DIST + 'org.kde.syntax-highlighting/themes/*'):
         shutil.copy(colours, f'{DIST}plasma/plasmoids/{WIDGET}/contents/apps/')
 

@@ -33,6 +33,7 @@ Pictures: 1-menu, 2-apps, 3-widgets, 4-lockscreen, notifications
 > - Popups, desktop widgets, notifications and the lock screen all match
 > - Follows your accent color, and works on every screen edge
 > - Konsole, KWrite and Kate get matching colors
+> - Glass side panels in Dolphin, KWrite, System Settings and other KDE apps, after the next login (64-bit Intel and AMD, Qt 6.12)
 > - A calm floating panel, with the start menu in the middle. Tick "Desktop and window layout" while applying to get it, and the wallpaper and the colors for Konsole, KWrite and Kate
 >
 > Made for Plasma 6.8.
@@ -66,4 +67,4 @@ Pictures: 2-apps
 
 > The app icon under the mouse grows a little, like in a dock, a small number shows how many windows an app has, another one on the left its notifications, and the minimize animation always flies to the right icon. The start menu opens over the middle of the panel, notifications appear in the middle of the screen, and scrolling on a title bar changes the transparency of the window. The network icon hides while a cable works: it comes back on Wi-Fi or without internet. Animations use the refresh rate of each monitor, also with a slow one next to a fast one. Add it to your panel. It is invisible, right-click it in edit mode for the settings: all of this can be turned off there.
 >
-> With a Veil color scheme it also adds the Veil colors to Konsole, KWrite and Kate, and Konsole follows when you switch themes. With the Veil global theme the lock screen gets its wallpaper too. Files that are already there, and a default profile or lock screen picture of your own, are kept.
+> With a Veil color scheme it also adds the Veil colors to Konsole, KWrite and Kate, and Konsole follows when you switch themes. It also brings the app style of Veil: Breeze with glass side panels in Dolphin, KWrite, System Settings and other KDE apps, from the next login. That part is compiled code, its source is at https://github.com/wirekurosastak/veil-theme in the folder style. It needs a 64-bit Intel or AMD processor and Qt 6.12, elsewhere apps stay as they are. With the Veil global theme the lock screen gets its wallpaper too. Files that are already there, and a default profile or lock screen picture of your own, are kept.

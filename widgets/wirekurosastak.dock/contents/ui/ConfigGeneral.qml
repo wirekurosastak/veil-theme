@@ -15,6 +15,7 @@ KCM.SimpleKCM {
     property alias cfg_quietNetwork: networkCheckBox.checked
     property alias cfg_middleMenu: menuCheckBox.checked
     property alias cfg_appColors: colorsCheckBox.checked
+    property alias cfg_glassApps: glassCheckBox.checked
     property alias cfg_lockScreen: lockCheckBox.checked
     property alias cfg_wheelOpacity: wheelCheckBox.checked
     property alias cfg_smoothAnimations: smoothCheckBox.checked
@@ -65,6 +66,12 @@ KCM.SimpleKCM {
             id: colorsCheckBox
             Kirigami.FormData.label: i18nc("@label", "Colors:")
             text: i18nc("@option:check", "Add the Veil colors to Konsole, KWrite and Kate, and let Konsole follow the theme")
+        }
+
+        QtControls.CheckBox {
+            id: glassCheckBox
+            Kirigami.FormData.label: i18nc("@label", "App style:")
+            text: i18nc("@option:check", "Glass in Dolphin, KWrite and other KDE apps (from the next login)")
         }
 
         QtControls.CheckBox {

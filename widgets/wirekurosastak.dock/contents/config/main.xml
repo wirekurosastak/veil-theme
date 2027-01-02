@@ -38,6 +38,10 @@
             <label>Animations use the refresh rate of the monitor they are on, from the next login.</label>
             <default>true</default>
         </entry>
+        <entry name="glassApps" type="Bool">
+            <label>Apps such as Dolphin and KWrite are made of glass, from the next login, while Veil is in use. An app style of your own is kept.</label>
+            <default>true</default>
+        </entry>
         <entry name="middleNotices" type="Bool">
             <label>Show notifications in the middle of the screen, not at the end of the panel.</label>
             <default>true</default>

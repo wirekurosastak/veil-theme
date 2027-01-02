@@ -7,7 +7,7 @@
 | Color scheme | LGPL-2.0-or-later | Breeze Dark by the KDE Visual Design Group |
 | Icons | GPL-3.0 | see below |
 | Wallpaper | CC-BY-SA-4.0 | own work, rendered by `wallpaper/veil.cpp` |
-| Dock Hover Effect widget | GPL-2.0-or-later | own work |
+| Dock Hover Effect widget, app style | GPL-2.0-or-later | own work |
 | Editor theme, Konsole colors | MIT | own work |
 
 ## Icons

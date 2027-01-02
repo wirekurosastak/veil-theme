@@ -132,7 +132,9 @@ check('no private paths or addresses', [f for top in ('dist', 'widgets') for r, 
 
 # --- widget
 apps = 'dist/plasma/plasmoids/wirekurosastak.dock/contents/apps/'
-check('the widget brings the Konsole and Kate colors', [f for f in ('apply.sh', 'Veil.colorscheme', 'Veil.profile', 'veil.theme') if not os.path.exists(apps + f)])
+check('the widget brings the Konsole and Kate colors, and the app style', [f for f in ('apply.sh', 'Veil.colorscheme', 'Veil.profile', 'veil.theme', 'veil-glass.theme', 'veil.so') if not os.path.exists(apps + f)])
+ldd = subprocess.run(['ldd', apps + 'veil.so'], env=dict(os.environ, LC_ALL='C'), capture_output=True, text=True)
+check('the app style finds all it needs', [l.strip() for l in (ldd.stdout + ldd.stderr).splitlines() if 'not ' in l] or ldd.returncode)
 if lint := shutil.which('qmllint-qt6'):
     faults = []
     for q in glob.glob('widgets/*/contents/**/*.qml', recursive=True):

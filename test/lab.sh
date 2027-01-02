@@ -21,7 +21,7 @@ start() {
     wayland-scanner client-header $protocol "$L/fake-input.h" && wayland-scanner private-code $protocol "$L/fake-input.c" &&
         gcc -I"$L" -o "$L/input" "$HERE/input.c" "$L/fake-input.c" $(pkg-config --cflags --libs wayland-client) || return 1
     cat > "$L/env" <<ENV
-unset DISPLAY XAUTHORITY WAYLAND_DISPLAY SESSION_MANAGER XDG_ACTIVATION_TOKEN
+unset DISPLAY XAUTHORITY WAYLAND_DISPLAY SESSION_MANAGER XDG_ACTIVATION_TOKEN QT_PLUGIN_PATH
 export HOME=$L/home XDG_DATA_HOME=$L/data XDG_CONFIG_HOME=$L/config XDG_CACHE_HOME=$L/cache XDG_STATE_HOME=$L/state XDG_RUNTIME_DIR=$L/run
 export XDG_CONFIG_DIRS=$L/config/kdedefaults:/etc/xdg XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 XDG_SESSION_TYPE=wayland XDG_MENU_PREFIX=plasma-
 export QT_QPA_PLATFORM=wayland QT_FORCE_STDERR_LOGGING=1 KWIN_WAYLAND_NO_PERMISSION_CHECKS=1 KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1

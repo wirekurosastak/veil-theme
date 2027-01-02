@@ -46,6 +46,12 @@ def build(folder):
     }
     with open(folder + 'veil.theme', 'w') as f:
         json.dump(theme, f, indent=4)
+    # For the app style: the same, but see-through. Together with the glass of the window it is as dark as Content in style/veilstyle.cpp.
+    theme['metadata']['name'] = 'Veil Glass'
+    for part, strength in (('BackgroundColor', 'a5'), ('IconBorder', 'db')):
+        theme['editor-colors'][part] = f'#{strength}{EDITOR[part]}'
+    with open(folder + 'veil-glass.theme', 'w') as f:
+        json.dump(theme, f, indent=4)
 
 
 def low_contrast():
