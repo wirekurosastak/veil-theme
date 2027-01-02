@@ -263,22 +263,38 @@ PlasmoidItem {
             readonly property bool large: amount > 0 && root.zoom > 0
             readonly property bool fills: icon?.anchors.fill === target
             property real growth: root.zoom     // in whole pixels, so that the large picture fits exactly
-            onLargeChanged: {
-                if (!fills || !icon || !target) {
+            onLargeChanged: large ? sharpen() : rest()
+            function sharpen(): void {
+                if (!ready || !large || !fills || !icon || !target) {
                     return;
                 }
-                if (large && icon.paintedWidth > 0) {
-                    const small = Math.min(icon.paintedWidth, icon.paintedHeight);
-                    const size = small + 2 * Math.round(small * root.zoom / 2);
-                    icon.roundToIconSize = false;
-                    icon.anchors.margins = (Math.min(target.width, target.height) - size) / 2;
-                    icon.scale = small / size;
-                    growth = size / small - 1;
-                } else {
-                    rest();
+                const box = Math.min(target.width, target.height);
+                const small = task ? box - 2 * Math.round(box * 0.1) : Math.min(icon.paintedWidth, icon.paintedHeight);    // the size in rest()
+                if (small <= 0) {
+                    return;     // too early, see resized
+                }
+                const size = small + 2 * Math.round(small * root.zoom / 2);
+                icon.roundToIconSize = false;
+                icon.anchors.margins = (box - size) / 2;
+                icon.scale = small / size;
+                growth = size / small - 1;
+                grow();
+            }
+            // The button of an app that starts is new, and the mouse is on it before it has its size
+            readonly property Connections resized: Connections {
+                target: liftObject.target
+                function onWidthChanged(): void { liftObject.sharpen(); }
+                function onHeightChanged(): void { liftObject.sharpen(); }
+            }
+            function grow(): void {
+                if (target) {
+                    target.scale = 1 + growth * amount;
                 }
             }
             function rest(): void {
+                if (!fills || !icon || !target) {
+                    return;
+                }
                 icon.scale = 1;
                 icon.roundToIconSize = !task;
                 // Plasma only draws icons in fixed sizes, 32 and then 48. Let those of apps follow the size of the panel.
@@ -291,11 +307,7 @@ PlasmoidItem {
                     : root.vertical ? 0 : -root.lift * liftObject.amount
             }
 
-            onAmountChanged: {
-                if (target) {
-                    target.scale = 1 + growth * amount;
-                }
-            }
+            onAmountChanged: grow()
             Component.onCompleted: {
                 target.transform = [shift];
                 if (task) {
@@ -307,6 +319,7 @@ PlasmoidItem {
                 }
                 ready = true;
                 addSpeaker();
+                sharpen();
             }
 
             function addSpeaker(): void {
