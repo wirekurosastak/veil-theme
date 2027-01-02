@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 wirekurosastak
+# SPDX-License-Identifier: GPL-2.0-or-later
+cmake_minimum_required(VERSION 3.22)
+project(veilstyle CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+find_package(Qt6 REQUIRED COMPONENTS Widgets Quick QuickWidgets)
+find_package(KF6WindowSystem REQUIRED)
+find_package(KF6ColorScheme REQUIRED)
+add_library(veil MODULE veilstyle.cpp)
+target_link_libraries(veil PRIVATE Qt6::Widgets Qt6::Quick Qt6::QuickWidgets KF6::WindowSystem KF6::ColorScheme)
+set_target_properties(veil PROPERTIES PREFIX "" LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/plugins/styles)
